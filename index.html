@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gratitude Tree — Reflective Journal</title>
+  <title>Gratitude Tree — Living Reflective Journal</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter & Fraunces -->
+  <!-- Google Fonts: Fraunces (Display Serif) & Inter (Clean Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-cream: #FAF7F2;
+      --bg-linen: #FAF7F2;
       --forest: #2D4A3E;
       --sage: #5C6E66;
-      --warmth: #D99B26;
-      --joy: #5B8C6A;
-      --growth: #C86D51;
+      --warmth: #f59e0b;
+      --joy: #10b981;
+      --growth: #f43f5e;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
+      background-color: var(--bg-linen);
       color: #24332C;
       overflow-x: hidden;
     }
@@ -34,20 +34,24 @@
       font-family: 'Fraunces', Georgia, serif;
     }
 
-    /* Gentle floating & blooming animations for tree leaves */
+    /* Gentle breeze sway and bloom animations for tree leaves */
     @keyframes leafSway {
-      0%, 100% { transform: translate(-50%, -50%) rotate(var(--leaf-rot, 0deg)); }
-      50% { transform: translate(-50%, -52%) rotate(calc(var(--leaf-rot, 0deg) + 4deg)); }
+      0%, 100% {
+        transform: translate(-50%, -50%) rotate(var(--leaf-rot, 0deg));
+      }
+      50% {
+        transform: translate(-50%, -52%) rotate(calc(var(--leaf-rot, 0deg) + 4deg));
+      }
     }
 
     @keyframes leafBloom {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.2) rotate(calc(var(--leaf-rot, 0deg) - 25deg));
+        transform: translate(-50%, -50%) scale(0.2) rotate(calc(var(--leaf-rot, 0deg) - 24deg));
       }
       70% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.18) rotate(calc(var(--leaf-rot, 0deg) + 6deg));
+        transform: translate(-50%, -50%) scale(1.2) rotate(calc(var(--leaf-rot, 0deg) + 6deg));
       }
       100% {
         opacity: 1;
@@ -55,23 +59,18 @@
       }
     }
 
-    @keyframes typingPulse {
-      0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(-2px); }
-    }
-
     .leaf-node {
       position: absolute;
       transform: translate(-50%, -50%) rotate(var(--leaf-rot, 0deg));
       animation: leafSway var(--sway-dur, 5.5s) ease-in-out infinite;
       animation-delay: var(--sway-delay, 0s);
-      transition: filter 0.2s ease, z-index 0.2s ease;
+      transition: filter 0.25s ease, opacity 0.25s ease, z-index 0.2s ease;
     }
 
     .leaf-node:hover,
     .leaf-node:focus-visible {
       z-index: 30;
-      filter: drop-shadow(0 6px 12px rgba(45, 74, 62, 0.28));
+      filter: drop-shadow(0 6px 12px rgba(45, 74, 62, 0.3));
       outline: none;
     }
 
@@ -80,13 +79,17 @@
                  leafSway var(--sway-dur, 5.5s) ease-in-out 0.75s infinite;
     }
 
-    .typing-dot {
-      animation: typingPulse 1.2s infinite ease-in-out;
+    .leaf-node.dimmed {
+      opacity: 0.2;
+      filter: grayscale(40%);
     }
-    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
-    /* Subtle scrollbar for chat & modals */
+    .leaf-node.highlighted {
+      z-index: 25;
+      filter: drop-shadow(0 0 10px rgba(45, 74, 62, 0.45));
+    }
+
+    /* Subtle custom scrollbar */
     .soft-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -102,324 +105,443 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- =====================================================================
-       HEADER BAR
+       DEDICATED FULL-SCREEN LOGIN PAGE (SHOWN INITIALLY WHEN SIGNED OUT)
        ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#2D4A3E]/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-[#2D4A3E] text-[#FAF7F2] flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <section id="login-page" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-[#F3F7F2] via-[#FAF7F2] to-[#EFE8DC]">
+    <!-- Soft Botanical Background Accents -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#DCE9DE]/60 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#FDEBC8]/55 blur-3xl"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl border border-[#2D4A3E]/10 shadow-xl p-6 sm:p-8 space-y-6">
+      <!-- Brand Emblem & Tagline -->
+      <div class="text-center space-y-2.5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#2D4A3E] text-[#FAF7F2] flex items-center justify-center shadow-md">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22v-9" />
             <path d="M12 13C12 8 7.5 4.5 3 5c0 4.5 3 8 9 8Z" />
             <path d="M12 13c0-5 4.5-8.5 9-8 0 4.5-3 8-9 8Z" />
             <path d="M12 9c0-3.5-2-6-2-6s-2 2.5-2 6" />
           </svg>
         </div>
-        <div>
-          <h1 class="font-display text-lg sm:text-xl font-semibold text-[#2D4A3E] leading-tight">Gratitude Tree</h1>
-          <p class="text-xs text-[#5C6E66]">Grow a living diary of moments worth keeping</p>
-        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-semibold text-[#2D4A3E]">Gratitude Tree</h1>
+        <p class="text-xs sm:text-sm text-[#5C6E66]">A quiet place to collect the moments that matter.</p>
       </div>
 
-      <!-- Status, Backup & Account Actions -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Storage Status Pill -->
-        <span id="storage-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#EBF1EE] text-[#2D4A3E]">
-          <span id="storage-dot" class="w-2 h-2 rounded-full bg-[#5B8C6A]"></span>
-          <span id="storage-label">Saved locally</span>
-        </span>
-
-        <!-- Export / Import JSON -->
-        <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-[#2D4A3E]/15 text-[#2D4A3E] hover:bg-[#EBF1EE] transition cursor-pointer" title="Download backup JSON">
-          Export
+      <!-- Sign In / Create Account Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/10">
+        <button id="login-tab-signin" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer">
+          Sign In
         </button>
-        <label class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-[#2D4A3E]/15 text-[#2D4A3E] hover:bg-[#EBF1EE] transition cursor-pointer" title="Restore from JSON backup">
-          Import
-          <input id="input-import-json" type="file" accept="application/json" class="hidden" />
-        </label>
+        <button id="login-tab-signup" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer">
+          Create Account
+        </button>
+      </div>
 
-        <!-- Account Sign-In / Sign-Out -->
-        <button id="btn-auth" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#2D4A3E] hover:bg-[#223930] text-white shadow-xs transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-          <span id="btn-auth-label">Sign in with Google</span>
+      <!-- Email & Password Form -->
+      <form id="login-email-form" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="login-email" class="block text-xs font-semibold text-[#2D4A3E]">Email</label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm transition"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label for="login-password" class="block text-xs font-semibold text-[#2D4A3E]">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+            placeholder="At least 6 characters"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm transition"
+          />
+        </div>
+
+        <!-- Polite Inline Feedback -->
+        <div id="login-feedback" class="hidden px-3.5 py-2.5 rounded-xl text-xs leading-relaxed"></div>
+
+        <button id="btn-login-submit" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#2D4A3E] hover:bg-[#223930] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 text-[11px] text-[#5C6E66]">
+        <div class="h-px flex-1 bg-[#2D4A3E]/12"></div>
+        <span>or</span>
+        <div class="h-px flex-1 bg-[#2D4A3E]/12"></div>
+      </div>
+
+      <!-- Continue with Google -->
+      <button id="btn-google-oauth" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#2D4A3E]/20 text-[#2D4A3E] text-sm font-semibold shadow-2xs transition cursor-pointer flex items-center justify-center gap-2.5">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.09A12 12 0 0 0 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.62H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4-3.09Z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.62l4 3.09c.95-2.84 3.6-4.95 6.72-4.95Z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <!-- Subtle Guest Mode Link -->
+      <div class="text-center pt-1">
+        <button id="btn-continue-guest" type="button" class="text-xs font-medium text-[#5C6E66] hover:text-[#2D4A3E] underline underline-offset-4 transition cursor-pointer">
+          Continue as Guest
         </button>
       </div>
     </div>
-  </header>
+  </section>
 
   <!-- =====================================================================
-       MAIN CONTENT GRID
+       MAIN APPLICATION SHELL (SHOWN WHEN SIGNED IN OR IN GUEST MODE)
        ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+  <div id="app-shell" class="hidden min-h-screen flex-col">
 
-      <!-- =================================================================
-           LEFT COLUMN: INTERACTIVE GRATITUDE TREE STAGE
-           ================================================================= -->
-      <section class="lg:col-span-7 bg-white rounded-3xl border border-[#2D4A3E]/10 shadow-sm p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl font-semibold text-[#2D4A3E]">Your Living Tree</h2>
-            <p id="tree-subtitle" class="text-xs text-[#5C6E66] mt-0.5">Click any leaf to revisit its memory.</p>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button data-filter="all" type="button" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2D4A3E] text-white transition cursor-pointer">All</button>
-            <button data-filter="warmth" type="button" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#F5E9CE] hover:text-[#7A520B] transition cursor-pointer">Warmth</button>
-            <button data-filter="joy" type="button" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#E1F0E6] hover:text-[#234C32] transition cursor-pointer">Joy</button>
-            <button data-filter="growth" type="button" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#F6E2DC] hover:text-[#7F3621] transition cursor-pointer">Growth</button>
-          </div>
-        </div>
-
-        <!-- Tree Canvas Container (Percentage-Based Aspect Box for Easy PNG Swapping) -->
-        <div id="tree-stage" class="relative w-full aspect-[4/3.6] sm:aspect-[4/3.2] rounded-2xl overflow-hidden bg-gradient-to-b from-[#F4F8F4] via-[#FAF7F2] to-[#EFE8DC] border border-[#2D4A3E]/10 select-none">
-          <!-- Soft Ambient Sun Glow -->
-          <div class="pointer-events-none absolute -top-10 -right-10 w-48 h-48 rounded-full bg-[#FDEBC8]/55 blur-2xl"></div>
-
-          <!-- Background Tree Layer (Procedural SVG now; swaps to custom PNG via ASSET_CONFIG later) -->
-          <div id="tree-artwork-layer" class="absolute inset-0 pointer-events-none flex items-end justify-center"></div>
-
-          <!-- Interactive Leaf Anchor Layer -->
-          <div id="tree-leaves-layer" class="absolute inset-0"></div>
-
-          <!-- Leaf Counter Chip -->
-          <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-[#2D4A3E]/10 text-xs font-semibold text-[#2D4A3E] shadow-xs">
-            <span id="leaf-count-text">0 leaves planted</span>
-          </div>
-
-          <!-- Sample Notice Chip (shown only before first personal leaf) -->
-          <div id="sample-indicator" class="hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#F5E9CE]/90 text-[#7A520B] text-[11px] font-medium">
-            Showing 2 starter leaves
-          </div>
-        </div>
-
-        <!-- Recent Reflections Strip -->
-        <div class="pt-1">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5C6E66]">Recent Leaves</h3>
-            <span class="text-[11px] text-[#5C6E66]">Tap a card or leaf to read</span>
-          </div>
-          <div id="recent-entries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           RIGHT COLUMN: GRATITUDE GUIDE & DUAL JOURNALING MODES
-           ================================================================= -->
-      <section class="lg:col-span-5 space-y-5">
-
-        <!-- Collapsible Gratitude Guide -->
-        <div class="bg-white rounded-3xl border border-[#2D4A3E]/10 shadow-sm overflow-hidden">
-          <button id="btn-toggle-guide" type="button" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 transition cursor-pointer">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-[#EBF1EE] text-[#2D4A3E] flex items-center justify-center text-sm font-semibold">✦</span>
-              <div>
-                <h2 class="text-sm font-semibold text-[#2D4A3E]">How to Practice Deep Gratitude</h2>
-                <p class="text-xs text-[#5C6E66]">4 small habits that make entries feel meaningful</p>
-              </div>
-            </div>
-            <svg id="guide-chevron" class="w-4 h-4 text-[#5C6E66] transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9" />
+    <!-- HEADER BAR -->
+    <header class="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#2D4A3E]/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#2D4A3E] text-[#FAF7F2] flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-9" />
+              <path d="M12 13C12 8 7.5 4.5 3 5c0 4.5 3 8 9 8Z" />
+              <path d="M12 13c0-5 4.5-8.5 9-8 0 4.5-3 8-9 8Z" />
+              <path d="M12 9c0-3.5-2-6-2-6s-2 2.5-2 6" />
             </svg>
-          </button>
-
-          <div id="guide-content" class="hidden px-5 pb-5 pt-1 border-t border-[#2D4A3E]/8 space-y-3 text-xs text-[#43554D] leading-relaxed">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8">
-                <p class="font-semibold text-[#2D4A3E] mb-1">1. Pick one specific moment</p>
-                <p>Instead of "my friend," try "the warm soup my friend brought over after my long shift."</p>
-              </div>
-              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8">
-                <p class="font-semibold text-[#2D4A3E] mb-1">2. Catch a sensory detail</p>
-                <p>Name a sound, smell, or small gesture—concrete details help your mind re-live the warmth.</p>
-              </div>
-              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8">
-                <p class="font-semibold text-[#2D4A3E] mb-1">3. Notice unseen effort</p>
-                <p>Pause to appreciate what someone went out of their way to do—or what you patiently handled.</p>
-              </div>
-              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8">
-                <p class="font-semibold text-[#2D4A3E] mb-1">4. Describe how it shifted you</p>
-                <p>End with one sentence on how that moment eased your stress or brightened your mood.</p>
-              </div>
-            </div>
+          </div>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl font-semibold text-[#2D4A3E] leading-tight">Gratitude Tree</h1>
+            <p class="text-xs text-[#5C6E66]">A quiet place to collect the moments that matter</p>
           </div>
         </div>
 
-        <!-- Main Journal Card (Two Modes) -->
-        <div class="bg-white rounded-3xl border border-[#2D4A3E]/10 shadow-sm p-5 sm:p-6 space-y-5">
-          <!-- Mode Switcher Tabs -->
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/10">
-            <button id="tab-direct" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer">
-              Direct Write
-            </button>
-            <button id="tab-guided" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer">
-              AI-Guided Reflection
+        <!-- User Identity Pill & Sign Out / Sign In Action -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="user-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#EBF1EE] text-[#2D4A3E] max-w-[240px]">
+            <span id="user-pill-dot" class="w-2 h-2 rounded-full bg-[#10b981] shrink-0"></span>
+            <span id="user-pill-label" class="truncate">Guest</span>
+          </span>
+
+          <button id="btn-header-auth" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#2D4A3E] hover:bg-[#223930] text-white shadow-xs transition cursor-pointer">
+            <span id="btn-header-auth-label">Sign In</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- ===============================================================
+             LEFT COLUMN: INTERACTIVE GRATITUDE TREE
+             =============================================================== -->
+        <section class="lg:col-span-7 bg-white rounded-3xl border border-[#2D4A3E]/10 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl font-semibold text-[#2D4A3E]">Your Living Tree</h2>
+              <p class="text-xs text-[#5C6E66] mt-0.5">Click any leaf to revisit its memory.</p>
+            </div>
+            <!-- Theme Filter Pills -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button data-theme-filter="all" type="button" class="theme-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2D4A3E] text-white transition cursor-pointer">All</button>
+              <button data-theme-filter="warmth" type="button" class="theme-filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#FEF3C7] hover:text-[#92400E] transition cursor-pointer">Warmth</button>
+              <button data-theme-filter="joy" type="button" class="theme-filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#D1FAE5] hover:text-[#065F46] transition cursor-pointer">Joy</button>
+              <button data-theme-filter="growth" type="button" class="theme-filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#FFE4E6] hover:text-[#9F1239] transition cursor-pointer">Growth</button>
+            </div>
+          </div>
+
+          <!-- Active Highlight Filter Chip (shown when filtering from Insights) -->
+          <div id="tree-highlight-bar" class="hidden items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[#EBF1EE] border border-[#2D4A3E]/15 text-xs text-[#2D4A3E]">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold">Highlighting leaves matching:</span>
+              <span id="tree-highlight-label" class="px-2.5 py-0.5 rounded-full bg-white font-semibold text-[#2D4A3E] shadow-2xs"></span>
+            </div>
+            <button id="btn-clear-highlight" type="button" class="px-2.5 py-1 rounded-lg bg-[#2D4A3E] text-white text-[11px] font-semibold hover:bg-[#223930] transition cursor-pointer">
+              Clear filter
             </button>
           </div>
 
-          <!-- =========================================================
-               MODE 1: DIRECT WRITE FORM
-               ========================================================= -->
-          <form id="panel-direct" class="space-y-4">
-            <div class="space-y-1.5">
-              <label for="direct-title" class="block text-xs font-semibold text-[#2D4A3E]">Leaf Title <span class="font-normal text-[#5C6E66]">(optional)</span></label>
-              <input
-                id="direct-title"
-                type="text"
-                maxlength="80"
-                placeholder="e.g., Quiet morning tea by the window"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm transition"
-              />
+          <!-- Tree Stage -->
+          <div id="tree-stage" class="relative w-full aspect-[4/3.6] sm:aspect-[4/3.2] rounded-2xl overflow-hidden bg-gradient-to-b from-[#F4F8F4] via-[#FAF7F2] to-[#EFE8DC] border border-[#2D4A3E]/10 select-none">
+            <!-- Warm Ambient Sun Glow -->
+            <div class="pointer-events-none absolute -top-10 -right-10 w-48 h-48 rounded-full bg-[#FDEBC8]/55 blur-2xl"></div>
+
+            <!-- Background Tree Artwork Layer -->
+            <div id="tree-artwork-layer" class="absolute inset-0 pointer-events-none flex items-end justify-center"></div>
+
+            <!-- Interactive 36-Slot Leaf Layer -->
+            <div id="tree-leaves-layer" class="absolute inset-0"></div>
+
+            <!-- Leaf Counter Chip -->
+            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-[#2D4A3E]/10 text-xs font-semibold text-[#2D4A3E] shadow-xs">
+              <span id="leaf-count-text">0 leaves planted</span>
             </div>
 
-            <div class="space-y-1.5">
-              <label for="direct-reflection" class="block text-xs font-semibold text-[#2D4A3E]">What are you grateful for today?</label>
-              <textarea
-                id="direct-reflection"
-                rows="4"
-                required
-                placeholder="Describe one small moment, why it mattered, and how it made you feel..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm leading-relaxed resize-none transition"
-              ></textarea>
+            <!-- Starter Sample Indicator -->
+            <div id="sample-indicator" class="hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#FEF3C7]/90 text-[#92400E] text-[11px] font-medium">
+              Showing 2 starter leaves
             </div>
+          </div>
 
-            <div class="space-y-1.5">
-              <span class="block text-xs font-semibold text-[#2D4A3E]">Leaf Theme</span>
-              <div class="grid grid-cols-3 gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="direct-theme" value="warmth" checked class="peer sr-only" />
-                  <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#FDF5E4] peer-checked:border-[#D99B26] text-center transition">
-                    <div class="text-xs font-semibold text-[#7A520B]">Warmth</div>
-                    <div class="text-[10px] text-[#5C6E66]">People & Kindness</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="direct-theme" value="joy" class="peer sr-only" />
-                  <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#E7F4EC] peer-checked:border-[#5B8C6A] text-center transition">
-                    <div class="text-xs font-semibold text-[#234C32]">Joy</div>
-                    <div class="text-[10px] text-[#5C6E66]">Everyday Moments</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="direct-theme" value="growth" class="peer sr-only" />
-                  <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#FBECE7] peer-checked:border-[#C86D51] text-center transition">
-                    <div class="text-xs font-semibold text-[#7F3621]">Growth</div>
-                    <div class="text-[10px] text-[#5C6E66]">Calm & Progress</div>
-                  </div>
-                </label>
-              </div>
+          <!-- Quick Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#5C6E66]">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span> Warmth &amp; People</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span> Everyday Joy</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e]"></span> Personal Growth</span>
             </div>
+            <span>Tip: Click tags or keywords in Insights to highlight leaves</span>
+          </div>
+        </section>
 
-            <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-[#2D4A3E] hover:bg-[#223930] text-white text-sm font-semibold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
-              <span>🌿</span>
-              <span>Plant on Tree</span>
+        <!-- ===============================================================
+             RIGHT COLUMN: 3-TAB WORKSPACE (PLANT A LEAF / INSIGHTS / JOURNAL)
+             =============================================================== -->
+        <section class="lg:col-span-5 bg-white rounded-3xl border border-[#2D4A3E]/10 shadow-sm p-5 sm:p-6 space-y-5">
+          <!-- Workspace Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/10">
+            <button id="tab-plant" type="button" class="workspace-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer">
+              Plant a Leaf
             </button>
-          </form>
+            <button id="tab-insights" type="button" class="workspace-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer">
+              Insights
+            </button>
+            <button id="tab-journal" type="button" class="workspace-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer">
+              Journal
+            </button>
+          </div>
 
-          <!-- =========================================================
-               MODE 2: AI-GUIDED REFLECTION CHAT
-               ========================================================= -->
-          <div id="panel-guided" class="hidden space-y-4">
-            <!-- AI Mode & Connection Header Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6E66] bg-[#FAF7F2] px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/8">
-              <div class="flex items-center gap-1.5">
-                <span class="font-semibold text-[#2D4A3E]">Guide Engine:</span>
-                <div class="inline-flex rounded-lg bg-white border border-[#2D4A3E]/12 p-0.5">
-                  <button id="btn-mode-coach" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#2D4A3E] text-white transition cursor-pointer">
-                    Built-in Coach
-                  </button>
-                  <button id="btn-mode-live" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer">
-                    Live AI
-                  </button>
+          <!-- =============================================================
+               TAB 1: PLANT A LEAF
+               ============================================================= -->
+          <div id="panel-plant" class="space-y-4">
+            <!-- Gentle Writing Prompt Bar -->
+            <div class="rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/10 overflow-hidden">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <button id="btn-toggle-guide" type="button" aria-expanded="false" class="flex items-center gap-2 text-left text-xs font-semibold text-[#2D4A3E] cursor-pointer">
+                  <span class="w-5 h-5 rounded-lg bg-[#EBF1EE] flex items-center justify-center text-[11px]">✦</span>
+                  <span>Reflection Tips</span>
+                  <svg id="guide-chevron" class="w-3.5 h-3.5 text-[#5C6E66] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <button id="btn-inspire-me" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-[#2D4A3E]/15 hover:bg-[#EBF1EE] text-[11px] font-semibold text-[#2D4A3E] transition cursor-pointer shrink-0">
+                  ✨ Inspire Me
+                </button>
+              </div>
+
+              <div id="prompt-banner" class="hidden px-3.5 pb-3 pt-1 border-t border-[#2D4A3E]/8 bg-[#EBF1EE]/50">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5C6E66] mb-0.5">Gentle Prompt</p>
+                <p id="prompt-text" class="text-xs text-[#2D4A3E] italic leading-relaxed"></p>
+              </div>
+
+              <div id="guide-content" class="hidden px-3.5 pb-3.5 pt-2 border-t border-[#2D4A3E]/8 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#43554D] leading-relaxed">
+                <div class="p-2.5 rounded-xl bg-white border border-[#2D4A3E]/8">
+                  <strong class="text-[#2D4A3E] block mb-0.5">1. Pick one specific moment</strong>
+                  Focus on a single concrete memory rather than a broad generality.
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-[#2D4A3E]/8">
+                  <strong class="text-[#2D4A3E] block mb-0.5">2. Catch a sensory detail</strong>
+                  Note a warm scent, a quiet sound, or a small gesture you noticed.
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-[#2D4A3E]/8">
+                  <strong class="text-[#2D4A3E] block mb-0.5">3. Notice unseen effort</strong>
+                  Appreciate what someone did for you—or patience you showed yourself.
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-[#2D4A3E]/8">
+                  <strong class="text-[#2D4A3E] block mb-0.5">4. Note how it shifted you</strong>
+                  End with how that moment eased stress or brightened your day.
                 </div>
               </div>
-              <div class="flex items-center gap-2.5">
-                <button id="btn-open-worker-modal" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium text-[#436858] hover:text-[#2D4A3E] transition cursor-pointer" title="Connect a Cloudflare Worker proxy URL">
-                  <span id="worker-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#D99B26]"></span>
-                  <span id="worker-status-label">Worker URL</span>
-                </button>
-                <span class="text-[#2D4A3E]/20">|</span>
-                <button id="btn-reset-chat" type="button" class="text-[#2D4A3E] font-semibold hover:underline shrink-0 cursor-pointer">New Chat</button>
-              </div>
             </div>
 
-            <!-- Chat Messages Stream -->
-            <div id="ai-chat-messages" class="soft-scroll h-64 overflow-y-auto space-y-3 p-3.5 rounded-2xl bg-[#FAF7F2]/70 border border-[#2D4A3E]/10"></div>
+            <!-- Entry Form -->
+            <form id="plant-leaf-form" class="space-y-4">
+              <div class="space-y-1.5">
+                <label for="entry-title" class="block text-xs font-semibold text-[#2D4A3E]">Entry Title <span class="font-normal text-[#5C6E66]">(optional)</span></label>
+                <input
+                  id="entry-title"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g., Morning tea by the sunny window"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm transition"
+                />
+              </div>
 
-            <!-- Chat Input Row -->
-            <form id="ai-chat-form" class="flex items-center gap-2">
-              <input
-                id="ai-chat-input"
-                type="text"
-                placeholder="Share a small moment from today..."
-                required
-                class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm transition"
-              />
-              <button id="btn-ai-send" type="submit" class="px-4 py-2.5 rounded-xl bg-[#2D4A3E] hover:bg-[#223930] disabled:opacity-50 text-white text-sm font-semibold transition cursor-pointer shrink-0">
-                Send
+              <div class="space-y-1.5">
+                <label for="entry-reflection" class="block text-xs font-semibold text-[#2D4A3E]">What are you grateful for today?</label>
+                <textarea
+                  id="entry-reflection"
+                  rows="4"
+                  required
+                  placeholder="Write a few honest sentences about a moment, person, or small win..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm leading-relaxed resize-none transition"
+                ></textarea>
+              </div>
+
+              <!-- Theme Picker -->
+              <div class="space-y-1.5">
+                <span class="block text-xs font-semibold text-[#2D4A3E]">Leaf Theme</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="entry-theme" value="warmth" checked class="peer sr-only" />
+                    <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#FEF3C7] peer-checked:border-[#f59e0b] text-center transition">
+                      <div class="text-xs font-semibold text-[#92400E]">Warmth</div>
+                      <div class="text-[10px] text-[#5C6E66]">People</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="entry-theme" value="joy" class="peer sr-only" />
+                    <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#D1FAE5] peer-checked:border-[#10b981] text-center transition">
+                      <div class="text-xs font-semibold text-[#065F46]">Joy</div>
+                      <div class="text-[10px] text-[#5C6E66]">Everyday</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="entry-theme" value="growth" class="peer sr-only" />
+                    <div class="p-2.5 rounded-xl border border-[#2D4A3E]/12 bg-[#FAF7F2]/60 peer-checked:bg-[#FFE4E6] peer-checked:border-[#f43f5e] text-center transition">
+                      <div class="text-xs font-semibold text-[#9F1239]">Growth</div>
+                      <div class="text-[10px] text-[#5C6E66]">Progress</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 1-Tap Topic Chips -->
+              <div class="space-y-1.5">
+                <span class="block text-xs font-semibold text-[#2D4A3E]">Topic Tags <span class="font-normal text-[#5C6E66]">(optional)</span></span>
+                <div id="topic-chips-container" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-[#2D4A3E] hover:bg-[#223930] text-white text-sm font-semibold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <span>🌿</span>
+                <span>Plant on Tree</span>
               </button>
             </form>
+          </div>
 
-            <!-- Distill Trigger -->
-            <button id="btn-distill-leaf" type="button" disabled class="w-full py-2.5 px-4 rounded-2xl bg-[#EBF1EE] hover:bg-[#DCE7E2] disabled:opacity-45 disabled:cursor-not-allowed text-[#2D4A3E] text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2">
-              <span>✨</span>
-              <span>Distill &amp; Plant on Tree</span>
-            </button>
+          <!-- =============================================================
+               TAB 2: INSIGHTS (100% BROWSER-SIDE ANALYTICS)
+               ============================================================= -->
+          <div id="panel-insights" class="hidden space-y-5">
+            <!-- Timeframe Selector Pills -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold text-[#2D4A3E]">Timeframe</span>
+              <div class="flex items-center gap-1.5">
+                <button data-timeframe="all" type="button" class="timeframe-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#2D4A3E] text-white transition cursor-pointer">All Time</button>
+                <button data-timeframe="30" type="button" class="timeframe-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#EBF1EE] transition cursor-pointer">Last 30 Days</button>
+                <button data-timeframe="7" type="button" class="timeframe-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#EBF1EE] transition cursor-pointer">Last 7 Days</button>
+              </div>
+            </div>
 
-            <!-- Editable Distill Review Card -->
-            <div id="distill-review-card" class="hidden p-4 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/15 space-y-3">
+            <!-- Dynamic Plain-Language Summary -->
+            <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/10">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#5C6E66] mb-1">Your Gratitude Pattern</p>
+              <p id="insight-summary-text" class="text-xs sm:text-sm text-[#24332C] leading-relaxed"></p>
+            </div>
+
+            <!-- 3 Compact Metric Cards -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8 text-center">
+                <div id="metric-total" class="font-display text-xl font-bold text-[#2D4A3E]">0</div>
+                <div class="text-[11px] text-[#5C6E66]">Total Leaves</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8 text-center">
+                <div id="metric-streak" class="font-display text-xl font-bold text-[#2D4A3E]">0</div>
+                <div class="text-[11px] text-[#5C6E66]">Current Streak</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-[#2D4A3E]/8 text-center">
+                <div id="metric-active-days" class="font-display text-xl font-bold text-[#2D4A3E]">0</div>
+                <div class="text-[11px] text-[#5C6E66]">Active Days</div>
+              </div>
+            </div>
+
+            <!-- Pure CSS Conic-Gradient Theme Donut Chart -->
+            <div class="p-4 rounded-2xl bg-[#FAF7F2]/60 border border-[#2D4A3E]/8 flex flex-col sm:flex-row items-center gap-4">
+              <div id="theme-donut" class="w-28 h-28 rounded-full relative shrink-0 shadow-inner">
+                <div class="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center shadow-2xs">
+                  <span id="donut-center-count" class="font-display text-lg font-bold text-[#2D4A3E] leading-none">0</span>
+                  <span class="text-[10px] text-[#5C6E66] mt-0.5">leaves</span>
+                </div>
+              </div>
+              <div id="theme-legend" class="flex-1 w-full space-y-1.5 text-xs"></div>
+            </div>
+
+            <!-- Clickable Top Topic Pillars -->
+            <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-[#2D4A3E]">Review Your Leaf Before Planting</h3>
-                <button id="btn-cancel-distill" type="button" class="text-xs text-[#5C6E66] hover:text-[#2D4A3E] cursor-pointer">Cancel</button>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5C6E66]">Top Topic Pillars</h3>
+                <span class="text-[11px] text-[#5C6E66]">Click to highlight tree</span>
               </div>
+              <div id="topic-pillars-list" class="space-y-2"></div>
+            </div>
 
-              <div class="space-y-1">
-                <label for="distill-title" class="block text-[11px] font-semibold text-[#5C6E66]">Title</label>
-                <input id="distill-title" type="text" class="w-full px-3 py-2 rounded-xl border border-[#2D4A3E]/15 bg-white text-sm outline-none focus:border-[#2D4A3E]" />
+            <!-- Clickable Keyword Cloud -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5C6E66]">Top Keywords</h3>
+                <span class="text-[11px] text-[#5C6E66]">Click a word to filter</span>
               </div>
+              <div id="keyword-cloud" class="flex flex-wrap gap-1.5 items-center"></div>
+            </div>
 
-              <div class="space-y-1">
-                <label for="distill-reflection" class="block text-[11px] font-semibold text-[#5C6E66]">Reflection</label>
-                <textarea id="distill-reflection" rows="3" class="w-full px-3 py-2 rounded-xl border border-[#2D4A3E]/15 bg-white text-sm leading-relaxed outline-none focus:border-[#2D4A3E] resize-none"></textarea>
+            <!-- 28-Day Gratitude Activity Heatmap -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#5C6E66]">Last 28 Days</h3>
+                <div class="flex items-center gap-1 text-[10px] text-[#5C6E66]">
+                  <span>Less</span>
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#E5E7EB]"></span>
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#A7F3D0]"></span>
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#34D399]"></span>
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#059669]"></span>
+                  <span>More</span>
+                </div>
               </div>
-
-              <div class="space-y-1">
-                <label for="distill-theme" class="block text-[11px] font-semibold text-[#5C6E66]">Theme</label>
-                <select id="distill-theme" class="w-full px-3 py-2 rounded-xl border border-[#2D4A3E]/15 bg-white text-sm outline-none focus:border-[#2D4A3E]">
-                  <option value="warmth">Warmth (People &amp; Kindness)</option>
-                  <option value="joy">Joy (Everyday Moments)</option>
-                  <option value="growth">Growth (Calm &amp; Progress)</option>
-                </select>
-              </div>
-
-              <button id="btn-confirm-distill-plant" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#2D4A3E] hover:bg-[#223930] text-white text-sm font-semibold transition cursor-pointer">
-                🌿 Plant Leaf on Tree
-              </button>
+              <div id="activity-heatmap" class="grid grid-cols-7 gap-1.5 max-w-[280px]"></div>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
-  </main>
+
+          <!-- =============================================================
+               TAB 3: JOURNAL LIST
+               ============================================================= -->
+          <div id="panel-journal" class="hidden space-y-3.5">
+            <div class="flex items-center gap-2">
+              <input
+                id="journal-search"
+                type="search"
+                placeholder="Search titles, reflections, or tags..."
+                class="flex-1 px-3.5 py-2 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-xs sm:text-sm transition"
+              />
+            </div>
+            <div id="journal-list-container" class="soft-scroll max-h-[520px] overflow-y-auto space-y-2.5 pr-1"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
 
   <!-- =====================================================================
-       LEAF MEMORY READER MODAL
+       LEAF DETAIL MODAL (WITH INLINE 2-STEP DELETE CONFIRMATION)
        ===================================================================== -->
   <div id="leaf-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2922]/45 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#2D4A3E]/10 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="modal-theme-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Warmth</span>
-            <span id="modal-mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FAF7F2] text-[#5C6E66]">Direct Write</span>
-          </div>
+          <span id="modal-theme-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Warmth</span>
           <h3 id="modal-title" class="font-display text-xl font-semibold text-[#2D4A3E] pt-1"></h3>
           <p id="modal-date" class="text-xs text-[#5C6E66]"></p>
         </div>
-        <button id="btn-close-leaf-modal" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#5C6E66] cursor-pointer" aria-label="Close memory">
+        <button id="btn-close-leaf-modal" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#5C6E66] cursor-pointer" aria-label="Close">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
         </button>
       </div>
@@ -428,14 +550,16 @@
         <p id="modal-reflection" class="text-sm text-[#24332C] leading-relaxed whitespace-pre-wrap"></p>
       </div>
 
-      <div id="modal-actions-row" class="flex items-center justify-between gap-2 pt-1">
+      <div id="modal-tags-row" class="flex flex-wrap gap-1.5"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
         <div id="modal-delete-wrap" class="flex items-center gap-2">
-          <button id="btn-delete-leaf" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#B84A39] hover:bg-[#B84A39]/10 transition cursor-pointer">
+          <button id="btn-delete-leaf" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#BE123C] hover:bg-[#FFE4E6] transition cursor-pointer">
             Remove Leaf
           </button>
           <div id="modal-delete-confirm" class="hidden items-center gap-1.5">
-            <span class="text-xs text-[#B84A39] font-medium">Remove?</span>
-            <button id="btn-confirm-delete" type="button" class="px-3 py-1.5 rounded-lg bg-[#B84A39] text-white text-xs font-semibold cursor-pointer">Yes</button>
+            <span class="text-xs text-[#BE123C] font-medium">Remove?</span>
+            <button id="btn-confirm-delete" type="button" class="px-3 py-1.5 rounded-lg bg-[#BE123C] text-white text-xs font-semibold cursor-pointer">Yes</button>
             <button id="btn-cancel-delete" type="button" class="px-3 py-1.5 rounded-lg bg-[#FAF7F2] text-[#2D4A3E] text-xs font-semibold cursor-pointer">No</button>
           </div>
         </div>
@@ -446,186 +570,33 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       FIREBASE ACCOUNT / DOMAIN SETUP MODAL
-       ===================================================================== -->
-  <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2922]/45 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#2D4A3E]/10 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 id="setup-modal-title" class="text-lg font-bold text-[#2D4A3E]">Enable Cloud Accounts</h3>
-          <p id="setup-modal-subtitle" class="text-xs text-[#5C6E66] mt-0.5">Sync your Gratitude Tree safely across devices with Firebase.</p>
-        </div>
-        <button id="btn-close-setup-modal" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#5C6E66] cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-        </button>
-      </div>
-
-      <div id="setup-modal-body" class="text-xs text-[#43554D] leading-relaxed space-y-2.5 bg-[#FAF7F2] p-4 rounded-2xl border border-[#2D4A3E]/10"></div>
-
-      <div id="setup-copy-domain-row" class="hidden items-center justify-between gap-2 bg-[#EBF1EE] px-3.5 py-2.5 rounded-xl">
-        <code id="setup-domain-text" class="text-xs font-mono text-[#2D4A3E] truncate"></code>
-        <button id="btn-copy-domain" type="button" class="px-3 py-1 rounded-lg bg-[#2D4A3E] text-white text-[11px] font-semibold shrink-0 cursor-pointer">Copy</button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-        <button id="btn-fallback-guest-sync" type="button" class="hidden px-4 py-2 rounded-xl bg-[#EBF1EE] hover:bg-[#DCE7E2] text-[#2D4A3E] text-xs font-semibold transition cursor-pointer">
-          Use Instant Guest Cloud Sync
-        </button>
-        <button id="btn-ok-setup-modal" type="button" class="px-5 py-2 rounded-xl bg-[#2D4A3E] text-white text-xs font-semibold cursor-pointer">Got it</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       CONNECT CLOUDFLARE WORKER URL MODAL
-       ===================================================================== -->
-  <div id="worker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2922]/45 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#2D4A3E]/10 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 class="text-lg font-bold text-[#2D4A3E]">Connect Cloudflare Worker</h3>
-          <p class="text-xs text-[#5C6E66] mt-0.5">Use your own free Cloudflare Worker proxy (works in Hong Kong and public hosting).</p>
-        </div>
-        <button id="btn-close-worker-modal" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#5C6E66] cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-        </button>
-      </div>
-
-      <div class="space-y-2">
-        <label for="input-worker-url" class="block text-xs font-semibold text-[#2D4A3E]">Worker Endpoint URL</label>
-        <input
-          id="input-worker-url"
-          type="url"
-          placeholder="https://gratitude-tree-proxy.yourname.workers.dev"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-[#2D4A3E]/15 bg-[#FAF7F2]/60 focus:bg-white focus:border-[#2D4A3E] outline-none text-sm"
-        />
-        <p class="text-[11px] text-[#5C6E66] leading-relaxed">
-          Saved in this browser. Leave blank to use the default preview AI endpoint, or keep <strong>Built-in Coach</strong> selected anytime for offline &amp; HK-safe guidance.
-        </p>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <button id="btn-clear-worker-url" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-[#B84A39] hover:bg-[#B84A39]/10 transition cursor-pointer">
-          Clear URL
-        </button>
-        <div class="flex items-center gap-2">
-          <button id="btn-cancel-worker-modal" type="button" class="px-4 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EBF1EE] text-[#2D4A3E] text-xs font-semibold transition cursor-pointer">
-            Cancel
-          </button>
-          <button id="btn-save-worker-url" type="button" class="px-5 py-2 rounded-xl bg-[#2D4A3E] hover:bg-[#223930] text-white text-xs font-semibold transition cursor-pointer">
-            Save &amp; Use
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC (ES MODULE — NO HTML COMMENTS ALLOWED INSIDE)
+       APPLICATION LOGIC (STRICT ES MODULE)
        ===================================================================== -->
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInAnonymously,
-      signInWithCustomToken,
-      signOut,
-      onAuthStateChanged
-    } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
-    import {
-      getFirestore,
-      collection,
-      doc,
-      getDocs,
-      setDoc,
-      deleteDoc,
-      query,
-      orderBy
-    } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-    /* =========================================================================
-     * 1. CREATOR CONFIGURATION BLOCK
-     *    Customize your Firebase project, Worker URL, AI persona, and PNGs here.
-     * ========================================================================= */
+    // =========================================================================
+    // DEVELOPER CONFIGURATION (Replace with your real Supabase project values)
+    // =========================================================================
+    const SUPABASE_URL = 'https://mutuivekmloyaifijbfb.supabase.co/';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0yJvhmoPikE829nf7LzRcw_wucZrJcz';
 
-    // Paste your Firebase Web Config from Firebase Console -> Project Settings
-    const USER_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyD1d3UDaEuLziK3DLghK3bEJG9T2YhG8NA",
-
-  authDomain: "gratitude-2b7b9.firebaseapp.com",
-
-  databaseURL: "https://gratitude-2b7b9-default-rtdb.asia-southeast1.firebasedatabase.app",
-
-  projectId: "gratitude-2b7b9",
-
-  storageBucket: "gratitude-2b7b9.firebasestorage.app",
-
-  messagingSenderId: "870851035183",
-
-  appId: "1:870851035183:web:cbfe971daf18f99998c6da",
-
-  measurementId: "G-Y5N8F76B0E" 
-
-    };
-
-    // Optional: Paste your deployed Cloudflare Worker URL when publishing live
-    const CUSTOM_WORKER_URL = "https://gratitude-tree-ai.yourname.workers.dev";
-
-    // Preset AI Guide Persona (also copy into your Cloudflare Worker when live)
-    const SITE_PERSONA = `
-You are a warm, unhurried gratitude guide helping a visitor reflect on a specific moment from their day.
-- Start by briefly reflecting back what they shared so they feel genuinely heard.
-- Ask ONLY ONE gentle, specific follow-up question per reply (e.g., who helped, a small sensory detail, or how it shifted their mood).
-- Keep every reply concise (2 to 4 sentences).
-- After 2 or 3 exchanges, warmly invite them to click "Distill & Plant on Tree" whenever they are ready to save their leaf.
-    `.trim();
-
-    const DISTILL_PROMPT = `
-Turn the user's gratitude conversation into a short, heartfelt diary leaf.
-Respond ONLY with valid JSON matching this exact structure:
-{"title":"Short 3-6 word title","reflection":"2-3 warm first-person sentences capturing the gratitude","theme":"warmth"}
-Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/nature), or "growth" (calm/resilience/progress).
-    `.trim();
-
-    // Asset-Swappable Tree Config: flip useCustomImages to true once PNGs are ready
+    // Asset-Swappable Tree Config: set useCustomImages = true when PNGs are ready
     const ASSET_CONFIG = {
       useCustomImages: false,
       treeImage: 'assets/tree.png',
-      themes: {
-        warmth: {
-          label: 'Warmth',
-          color: '#E5A93B',
-          stroke: '#B57B14',
-          badgeBg: 'bg-[#FDF5E4]',
-          badgeText: 'text-[#7A520B]',
-          image: 'assets/leaf-warmth.png'
-        },
-        joy: {
-          label: 'Joy',
-          color: '#5B8C6A',
-          stroke: '#386346',
-          badgeBg: 'bg-[#E7F4EC]',
-          badgeText: 'text-[#234C32]',
-          image: 'assets/leaf-joy.png'
-        },
-        growth: {
-          label: 'Growth',
-          color: '#D47A5E',
-          stroke: '#9B482E',
-          badgeBg: 'bg-[#FBECE7]',
-          badgeText: 'text-[#7F3621]',
-          image: 'assets/leaf-growth.png'
-        }
+      leaves: {
+        warmth: 'assets/leaf-warmth.png',
+        joy: 'assets/leaf-joy.png',
+        growth: 'assets/leaf-growth.png'
       }
     };
 
-    // 36 percentage-based canopy coordinates so SVG & custom PNG leaves align identically
+    // 36 percentage-based canopy coordinates (xPct, yPct) for SVG & PNG parity
     const BRANCH_ANCHORS = [
       { xPct: 50, yPct: 20, rot: -8 },  { xPct: 39, yPct: 25, rot: -22 },
       { xPct: 61, yPct: 24, rot: 18 },  { xPct: 31, yPct: 33, rot: -30 },
@@ -647,8 +618,43 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
       { xPct: 54, yPct: 16, rot: 7 },   { xPct: 50, yPct: 27, rot: -3 }
     ];
 
-    const OPENING_AI_MESSAGE =
-      "Welcome to your quiet corner. What is one small moment from today—even something ordinary—that felt unexpectedly good or steady?";
+    const THEME_META = {
+      warmth: {
+        label: 'Warmth & People',
+        short: 'Warmth',
+        color: '#f59e0b',
+        stroke: '#b45309',
+        badgeBg: 'bg-[#FEF3C7]',
+        badgeText: 'text-[#92400E]'
+      },
+      joy: {
+        label: 'Everyday Joy',
+        short: 'Joy',
+        color: '#10b981',
+        stroke: '#047857',
+        badgeBg: 'bg-[#D1FAE5]',
+        badgeText: 'text-[#065F46]'
+      },
+      growth: {
+        label: 'Personal Growth',
+        short: 'Growth',
+        color: '#f43f5e',
+        stroke: '#be123c',
+        badgeBg: 'bg-[#FFE4E6]',
+        badgeText: 'text-[#9F1239]'
+      }
+    };
+
+    const TOPIC_CHIPS = ['Family', 'Friends', 'Food', 'Nature', 'Health', 'Rest', 'Work', 'Small Wins'];
+
+    const REFLECTION_PROMPTS = [
+      'Who made your day even a tiny bit easier today, and what did they do?',
+      'What is one small sensory detail (a smell, sound, or taste) you genuinely enjoyed recently?',
+      'What challenge did you handle with more patience than you would have a year ago?',
+      'What ordinary comfort in your home or neighborhood are you quietly thankful for?',
+      'What message, smile, or brief conversation lifted your mood this week?',
+      'What is one small win you accomplished today that deserves a moment of credit?'
+    ];
 
     const SAMPLE_ENTRIES = [
       {
@@ -657,8 +663,8 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
         reflection:
           'I paused for two minutes while making tea and watched the morning light fall across the table. It reminded me that the day does not have to start in a rush.',
         theme: 'joy',
-        mode: 'direct',
-        createdAt: Date.now() - 86400000,
+        tags: ['Rest', 'Nature'],
+        created_at: new Date(Date.now() - 86400000).toISOString(),
         isSample: true
       },
       {
@@ -667,78 +673,48 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
         reflection:
           'A friend sent a short text asking how my afternoon was going without needing anything in return. It immediately made a busy day feel lighter.',
         theme: 'warmth',
-        mode: 'guided',
-        createdAt: Date.now() - 43200000,
+        tags: ['Friends'],
+        created_at: new Date(Date.now() - 43200000).toISOString(),
         isSample: true
       }
     ];
 
+    const STOP_WORDS = new Set([
+      'the', 'and', 'for', 'that', 'with', 'this', 'was', 'are', 'have', 'had', 'has', 'not',
+      'but', 'you', 'your', 'they', 'them', 'their', 'from', 'about', 'into', 'very', 'just',
+      'really', 'today', 'grateful', 'thankful', 'feel', 'felt', 'feeling', 'made', 'make',
+      'much', 'more', 'some', 'what', 'when', 'where', 'been', 'were', 'will', 'would',
+      'could', 'should', 'also', 'there', 'here', 'being', 'my', 'me', 'our', 'his', 'her',
+      'its', 'who', 'how', 'why', 'day', 'time', 'little', 'even', 'after', 'before',
+      '的', '了', '我', '在', '是', '和', '有', '很', '也', '都', '就', '人', '這', '那',
+      '個', '到', '給', '讓', '今天', '感謝', '感恩', '覺得', '因為', '所以', '自己', '一個'
+    ]);
+
     /* =========================================================================
-     * 2. FIREBASE INITIALIZATION & CLOUD STORAGE ADAPTER
+     * 1. AUTHENTICATION & STORAGE ADAPTER
      * ========================================================================= */
-    const LOCAL_ENTRIES_KEY = 'gratitude_tree_entries_v1';
-    const WORKER_URL_STORAGE_KEY = 'gratitude_tree_worker_url_v1';
-    const AI_MODE_STORAGE_KEY = 'gratitude_tree_ai_mode_v1';
-    const apiKey = '';
+    const LOCAL_KEY = 'gratitude_tree_entries_v1';
 
-    let firebaseApp = null;
-    let auth = null;
-    let db = null;
-    let firebaseReady = false;
-    let usingSandboxFirebase = false;
+    function hasRealCredentials() {
+      return (
+        Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) &&
+        !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
+        !SUPABASE_PUBLISHABLE_KEY.includes('YOUR_KEY_HERE') &&
+        /^https?:\/\//i.test(SUPABASE_URL)
+      );
+    }
+
+    const supabase = hasRealCredentials()
+      ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
     let currentUser = null;
-
-    function hasValidConfig(cfg) {
-      return Boolean(cfg && cfg.apiKey && cfg.projectId && cfg.appId);
-    }
-
-    function initFirebase() {
-      try {
-        let activeConfig = null;
-        if (hasValidConfig(USER_FIREBASE_CONFIG)) {
-          activeConfig = USER_FIREBASE_CONFIG;
-        } else if (typeof window.__firebase_config === 'string' && window.__firebase_config.trim()) {
-          const parsed = JSON.parse(window.__firebase_config);
-          if (hasValidConfig(parsed)) {
-            activeConfig = parsed;
-            usingSandboxFirebase = true;
-          }
-        }
-
-        if (!activeConfig) return;
-
-        firebaseApp = initializeApp(activeConfig);
-        auth = getAuth(firebaseApp);
-        db = getFirestore(firebaseApp);
-        firebaseReady = true;
-
-        onAuthStateChanged(auth, async (user) => {
-          const previousUid = currentUser?.uid || null;
-          currentUser = user;
-          updateAuthUI(user);
-
-          if (user && user.uid !== previousUid) {
-            await migrateLocalEntriesToCloud();
-          }
-          realEntries = await StorageAdapter.loadEntries();
-          renderTree();
-        });
-      } catch (err) {
-        console.warn('Firebase initialization skipped; running in local storage mode:', err);
-        firebaseReady = false;
-      }
-    }
-
-    function getUserEntriesCollection(uid) {
-      if (usingSandboxFirebase && typeof window.__app_id === 'string' && window.__app_id.trim()) {
-        return collection(db, 'artifacts', window.__app_id.trim(), 'users', uid, 'entries');
-      }
-      return collection(db, 'users', uid, 'entries');
-    }
+    let isGuestMode = false;
+    let loginMode = 'signin'; // 'signin' | 'signup'
 
     function readLocalEntries() {
       try {
-        const raw = localStorage.getItem(LOCAL_ENTRIES_KEY);
+        const raw = localStorage.getItem(LOCAL_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed.filter((e) => e && !e.isSample) : [];
       } catch {
@@ -747,323 +723,186 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
     }
 
     function writeLocalEntries(list) {
-      localStorage.setItem(LOCAL_ENTRIES_KEY, JSON.stringify(list));
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+    }
+
+    function normalizeEntry(row) {
+      return {
+        id: String(row.id),
+        title: String(row.title || 'Untitled Gratitude'),
+        reflection: String(row.reflection || ''),
+        theme: THEME_META[row.theme] ? row.theme : 'warmth',
+        tags: Array.isArray(row.tags) ? row.tags : [],
+        created_at: row.created_at || row.createdAt || new Date().toISOString(),
+        isSample: Boolean(row.isSample)
+      };
     }
 
     const StorageAdapter = {
       async loadEntries() {
-        if (firebaseReady && currentUser) {
-          try {
-            const q = query(getUserEntriesCollection(currentUser.uid), orderBy('createdAt', 'desc'));
-            const snap = await getDocs(q);
-            return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          } catch (err) {
-            console.error('Firestore load error:', err);
-            showToast('Could not load cloud leaves; showing local backup.', '⚠️');
+        if (supabase && currentUser) {
+          const { data, error } = await supabase
+            .from('entries')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            console.error('Error loading entries:', error);
+            showToast('Could not load saved leaves. Please try again.', '⚠️');
+            return [];
           }
+          return (data || []).map(normalizeEntry);
         }
-        return readLocalEntries().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        return readLocalEntries()
+          .map(normalizeEntry)
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       },
 
       async saveEntry(entry) {
-        if (firebaseReady && currentUser) {
-          const ref = doc(getUserEntriesCollection(currentUser.uid), String(entry.id));
-          await setDoc(ref, entry);
+        const clean = normalizeEntry(entry);
+        if (supabase && currentUser) {
+          const { error } = await supabase.from('entries').upsert({
+            id: clean.id,
+            user_id: currentUser.id,
+            title: clean.title,
+            reflection: clean.reflection,
+            theme: clean.theme,
+            tags: clean.tags,
+            created_at: clean.created_at
+          });
+          if (error) throw error;
           return;
         }
-        const list = readLocalEntries().filter((e) => String(e.id) !== String(entry.id));
-        list.unshift(entry);
+        const list = readLocalEntries().filter((e) => String(e.id) !== clean.id);
+        list.unshift(clean);
         writeLocalEntries(list);
       },
 
       async deleteEntry(id) {
-        if (firebaseReady && currentUser) {
-          const ref = doc(getUserEntriesCollection(currentUser.uid), String(id));
-          await deleteDoc(ref);
+        const targetId = String(id);
+        if (supabase && currentUser) {
+          const { error } = await supabase.from('entries').delete().eq('id', targetId);
+          if (error) throw error;
           return;
         }
-        const list = readLocalEntries().filter((e) => String(e.id) !== String(id));
+        const list = readLocalEntries().filter((e) => String(e.id) !== targetId);
         writeLocalEntries(list);
       }
     };
 
-    async function migrateLocalEntriesToCloud() {
-      if (!firebaseReady || !currentUser) return;
-      const localList = readLocalEntries();
-      if (localList.length === 0) return;
+    async function migrateGuestEntriesOnSignIn() {
+      if (!supabase || !currentUser) return;
+      const guestLeaves = readLocalEntries();
+      if (guestLeaves.length === 0) return;
 
       try {
-        const existingSnap = await getDocs(getUserEntriesCollection(currentUser.uid));
-        const existingIds = new Set(existingSnap.docs.map((d) => d.id));
-        let migratedCount = 0;
-
-        for (const entry of localList) {
-          if (!existingIds.has(String(entry.id))) {
-            await setDoc(doc(getUserEntriesCollection(currentUser.uid), String(entry.id)), entry);
-            migratedCount++;
-          }
-        }
-        if (migratedCount > 0) {
-          showToast(`Synced ${migratedCount} local ${migratedCount === 1 ? 'leaf' : 'leaves'} to your cloud account.`, '☁️');
-        }
-      } catch (err) {
-        console.error('Local-to-cloud migration error:', err);
-      }
-    }
-
-    /* =========================================================================
-     * 3. AI ENGINE (CLOUDFLARE WORKER / GEMINI + BUILT-IN GUIDED COACH)
-     * ========================================================================= */
-    function getActiveWorkerUrl() {
-      const saved = (localStorage.getItem(WORKER_URL_STORAGE_KEY) || '').trim();
-      if (saved) return saved;
-      return (CUSTOM_WORKER_URL || '').trim();
-    }
-
-    function sanitizeContents(messages) {
-      const cleaned = [];
-      for (const msg of messages || []) {
-        const role = msg?.role === 'model' ? 'model' : 'user';
-        const text = (msg?.parts || [])
-          .map((p) => (typeof p?.text === 'string' ? p.text.trim() : ''))
-          .filter(Boolean)
-          .join('\n')
-          .trim();
-
-        if (!text) continue;
-        if (cleaned.length === 0 && role !== 'user') continue;
-
-        const prev = cleaned[cleaned.length - 1];
-        if (prev && prev.role === role) {
-          prev.parts[0].text += `\n\n${text}`;
-        } else {
-          cleaned.push({ role, parts: [{ text }] });
-        }
-      }
-      return cleaned;
-    }
-
-    async function callAI(messages, systemPrompt, { isDistill = false } = {}) {
-      const sanitized = sanitizeContents(messages);
-      if (sanitized.length === 0) {
-        throw new Error('No user message available to send.');
-      }
-
-      const activeWorkerUrl = getActiveWorkerUrl();
-      const useWorker = Boolean(activeWorkerUrl);
-      const endpoint = useWorker
-        ? activeWorkerUrl
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-
-      const payload = useWorker
-        ? {
-            contents: sanitized,
-            mode: isDistill ? 'distill' : 'chat',
-            responseMimeType: isDistill ? 'application/json' : undefined
-          }
-        : {
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: sanitized,
-            ...(isDistill ? { generationConfig: { responseMimeType: 'application/json' } } : {})
+        const rows = guestLeaves.map((e) => {
+          const clean = normalizeEntry(e);
+          return {
+            id: clean.id,
+            user_id: currentUser.id,
+            title: clean.title,
+            reflection: clean.reflection,
+            theme: clean.theme,
+            tags: clean.tags,
+            created_at: clean.created_at
           };
-
-      let lastErr = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            const detail = data?.error?.message || data?.error || res.statusText || 'Request failed';
-            const err = new Error(`HTTP ${res.status}: ${detail}`);
-            err.status = res.status;
-            // Do not retry auth/permission errors like 400, 401, 403
-            if (res.status < 500 && res.status !== 429) {
-              throw err;
-            }
-            lastErr = err;
-          } else {
-            const replyText =
-              data?.reply ||
-              data?.text ||
-              data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-              '';
-            if (!replyText.trim()) {
-              throw new Error('Received an empty response from AI.');
-            }
-            return replyText.trim();
-          }
-        } catch (err) {
-          lastErr = err;
-          if (err?.status && err.status < 500 && err.status !== 429) {
-            throw err;
-          }
-        }
-        await new Promise((r) => setTimeout(r, 450 * Math.pow(2, attempt)));
+        });
+        const { error } = await supabase.from('entries').upsert(rows, { onConflict: 'id' });
+        if (error) throw error;
+        localStorage.removeItem(LOCAL_KEY);
+        showToast(`Saved ${rows.length} guest ${rows.length === 1 ? 'leaf' : 'leaves'} to your account.`, '🌿');
+      } catch (err) {
+        console.error('Migration error:', err);
       }
-      throw lastErr || new Error('Could not reach AI service.');
-    }
-
-    function safeParseAIJson(rawText) {
-      let cleaned = String(rawText || '').trim();
-      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace !== -1 && lastBrace > firstBrace) {
-        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
-      }
-      return JSON.parse(cleaned);
     }
 
     /* =========================================================================
-     * 3B. BUILT-IN GUIDED COACH (Offline & HK-Safe Pure-JS Reflection Engine)
-     * ========================================================================= */
-    function extractHighlightSnippet(text) {
-      const clean = String(text || '').replace(/\s+/g, ' ').trim();
-      if (!clean) return 'that moment';
-      const firstSentence = clean.split(/[.!?]/)[0].trim();
-      if (firstSentence.length <= 58) return firstSentence;
-      return firstSentence.slice(0, 55).replace(/\s+\S*$/, '') + '...';
-    }
-
-    function detectGratitudeTheme(combinedText) {
-      const lower = combinedText.toLowerCase();
-      const warmthWords = [
-        'friend', 'mom', 'mother', 'dad', 'father', 'family', 'partner', 'colleague',
-        'helped', 'kind', 'listened', 'hug', 'text', 'call', 'thank', 'someone', 'people',
-        'love', 'support', 'coworker', 'teacher', 'neighbor', 'smile'
-      ];
-      const growthWords = [
-        'hard', 'challenge', 'learned', 'patient', 'calm', 'proud', 'finished',
-        'overcame', 'mistake', 'progress', 'strength', 'resilient', 'tried',
-        'breath', 'handled', 'focus', 'courage', 'step'
-      ];
-      const warmthScore = warmthWords.filter((w) => lower.includes(w)).length;
-      const growthScore = growthWords.filter((w) => lower.includes(w)).length;
-      if (warmthScore > growthScore && warmthScore > 0) return 'warmth';
-      if (growthScore > warmthScore && growthScore > 0) return 'growth';
-      return 'joy';
-    }
-
-    function generateBuiltInCoachReply(history) {
-      const userTurns = history.filter((m) => m.role === 'user').map((m) => m.parts[0].text.trim());
-      const turnCount = userTurns.length;
-      const latest = userTurns[userTurns.length - 1] || '';
-      const snippet = extractHighlightSnippet(latest);
-      const themeHint = detectGratitudeTheme(userTurns.join(' '));
-
-      if (turnCount === 1) {
-        if (themeHint === 'warmth') {
-          return `Thank you for sharing "${snippet}." Moments of human kindness stay with us. What specific gesture, tone of voice, or small detail made you feel cared for in that moment?`;
-        }
-        if (themeHint === 'growth') {
-          return `It sounds like "${snippet}" took real steadiness on your part. Looking back at it now, what helped you get through it—or what part of how you handled it makes you quietly proud?`;
-        }
-        return `Thank you for noticing "${snippet}." Small pauses like that anchor a day. Was there a particular sight, sound, warmth, or person that made this moment stand out?`;
-      }
-      if (turnCount === 2) {
-        return `I love that detail about "${snippet}." Holding onto concrete specifics makes gratitude feel real rather than rushed. How did that moment shift your mood or lighten the rest of your day?`;
-      }
-      if (turnCount === 3) {
-        return `That is a thoughtful reflection—noticing "${snippet}" shows genuine presence. Whenever you feel ready, click "Distill & Plant on Tree" below to review and preserve this as a leaf, or add one more thought.`;
-      }
-      return `Everything you have shared carries real heart. Click "Distill & Plant on Tree" whenever you are ready to shape your words into a leaf on your tree.`;
-    }
-
-    function distillBuiltInCoach(history) {
-      const userTurns = history
-        .filter((m) => m.role === 'user')
-        .map((m) => m.parts[0].text.trim())
-        .filter(Boolean);
-
-      const combined = userTurns.join(' ');
-      const theme = detectGratitudeTheme(combined);
-      const rawTitle = extractHighlightSnippet(userTurns[0] || 'A Moment of Quiet Gratitude');
-      const title = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
-      const reflection = userTurns
-        .map((t) => (/[.!?]$/.test(t) ? t : `${t}.`))
-        .join(' ');
-
-      return { title, reflection, theme };
-    }
-
-    /* =========================================================================
-     * 4. APPLICATION STATE & DOM REFERENCES
+     * 2. APPLICATION STATE & DOM REFERENCES
      * ========================================================================= */
     let realEntries = [];
-    let activeFilter = 'all';
+    let activeThemeFilter = 'all';
+    let activeHighlight = null; // { type: 'tag' | 'keyword', value: string } | null
+    let activeTimeframe = 'all'; // 'all' | '30' | '7'
+    let selectedTags = new Set();
     let newlyPlantedId = null;
     let activeModalEntryId = null;
-    let aiChatHistory = []; // Always starts empty (welcome greeting is UI-only)
-
-    const savedAiMode = localStorage.getItem(AI_MODE_STORAGE_KEY);
-    let aiMode = savedAiMode
-      ? (savedAiMode === 'live' ? 'live' : 'coach')
-      : (getActiveWorkerUrl() ? 'live' : 'coach');
+    let promptIndex = 0;
 
     const els = {
-      // Header & Auth
-      storageBadge: document.getElementById('storage-badge'),
-      storageDot: document.getElementById('storage-dot'),
-      storageLabel: document.getElementById('storage-label'),
-      btnExportJson: document.getElementById('btn-export-json'),
-      inputImportJson: document.getElementById('input-import-json'),
-      btnAuth: document.getElementById('btn-auth'),
-      btnAuthLabel: document.getElementById('btn-auth-label'),
+      // Login Page
+      loginPage: document.getElementById('login-page'),
+      appShell: document.getElementById('app-shell'),
+      loginTabSignin: document.getElementById('login-tab-signin'),
+      loginTabSignup: document.getElementById('login-tab-signup'),
+      loginEmailForm: document.getElementById('login-email-form'),
+      loginEmail: document.getElementById('login-email'),
+      loginPassword: document.getElementById('login-password'),
+      loginFeedback: document.getElementById('login-feedback'),
+      btnLoginSubmit: document.getElementById('btn-login-submit'),
+      btnGoogleOauth: document.getElementById('btn-google-oauth'),
+      btnContinueGuest: document.getElementById('btn-continue-guest'),
+
+      // Header
+      userPillDot: document.getElementById('user-pill-dot'),
+      userPillLabel: document.getElementById('user-pill-label'),
+      btnHeaderAuth: document.getElementById('btn-header-auth'),
+      btnHeaderAuthLabel: document.getElementById('btn-header-auth-label'),
 
       // Tree Stage
       treeArtworkLayer: document.getElementById('tree-artwork-layer'),
       treeLeavesLayer: document.getElementById('tree-leaves-layer'),
       leafCountText: document.getElementById('leaf-count-text'),
       sampleIndicator: document.getElementById('sample-indicator'),
-      recentEntriesList: document.getElementById('recent-entries-list'),
-      filterPills: document.querySelectorAll('.filter-pill'),
+      treeHighlightBar: document.getElementById('tree-highlight-bar'),
+      treeHighlightLabel: document.getElementById('tree-highlight-label'),
+      btnClearHighlight: document.getElementById('btn-clear-highlight'),
+      themeFilterPills: document.querySelectorAll('.theme-filter-pill'),
 
-      // Guide
+      // Workspace Tabs
+      tabPlant: document.getElementById('tab-plant'),
+      tabInsights: document.getElementById('tab-insights'),
+      tabJournal: document.getElementById('tab-journal'),
+      panelPlant: document.getElementById('panel-plant'),
+      panelInsights: document.getElementById('panel-insights'),
+      panelJournal: document.getElementById('panel-journal'),
+
+      // Plant Leaf Tab
       btnToggleGuide: document.getElementById('btn-toggle-guide'),
       guideContent: document.getElementById('guide-content'),
       guideChevron: document.getElementById('guide-chevron'),
+      btnInspireMe: document.getElementById('btn-inspire-me'),
+      promptBanner: document.getElementById('prompt-banner'),
+      promptText: document.getElementById('prompt-text'),
+      plantLeafForm: document.getElementById('plant-leaf-form'),
+      entryTitle: document.getElementById('entry-title'),
+      entryReflection: document.getElementById('entry-reflection'),
+      topicChipsContainer: document.getElementById('topic-chips-container'),
 
-      // Mode Tabs
-      tabDirect: document.getElementById('tab-direct'),
-      tabGuided: document.getElementById('tab-guided'),
-      panelDirect: document.getElementById('panel-direct'),
-      panelGuided: document.getElementById('panel-guided'),
+      // Insights Tab
+      timeframePills: document.querySelectorAll('.timeframe-pill'),
+      insightSummaryText: document.getElementById('insight-summary-text'),
+      metricTotal: document.getElementById('metric-total'),
+      metricStreak: document.getElementById('metric-streak'),
+      metricActiveDays: document.getElementById('metric-active-days'),
+      themeDonut: document.getElementById('theme-donut'),
+      donutCenterCount: document.getElementById('donut-center-count'),
+      themeLegend: document.getElementById('theme-legend'),
+      topicPillarsList: document.getElementById('topic-pillars-list'),
+      keywordCloud: document.getElementById('keyword-cloud'),
+      activityHeatmap: document.getElementById('activity-heatmap'),
 
-      // Direct Write Form
-      directTitle: document.getElementById('direct-title'),
-      directReflection: document.getElementById('direct-reflection'),
+      // Journal List Tab
+      journalSearch: document.getElementById('journal-search'),
+      journalListContainer: document.getElementById('journal-list-container'),
 
-      // AI Chat & Distill Review
-      btnModeCoach: document.getElementById('btn-mode-coach'),
-      btnModeLive: document.getElementById('btn-mode-live'),
-      btnOpenWorkerModal: document.getElementById('btn-open-worker-modal'),
-      workerStatusDot: document.getElementById('worker-status-dot'),
-      workerStatusLabel: document.getElementById('worker-status-label'),
-      btnResetChat: document.getElementById('btn-reset-chat'),
-      aiChatMessages: document.getElementById('ai-chat-messages'),
-      aiChatForm: document.getElementById('ai-chat-form'),
-      aiChatInput: document.getElementById('ai-chat-input'),
-      btnAiSend: document.getElementById('btn-ai-send'),
-      btnDistillLeaf: document.getElementById('btn-distill-leaf'),
-      distillReviewCard: document.getElementById('distill-review-card'),
-      distillTitle: document.getElementById('distill-title'),
-      distillReflection: document.getElementById('distill-reflection'),
-      distillTheme: document.getElementById('distill-theme'),
-      btnCancelDistill: document.getElementById('btn-cancel-distill'),
-      btnConfirmDistillPlant: document.getElementById('btn-confirm-distill-plant'),
-
-      // Leaf Modal
+      // Leaf Detail Modal
       leafModal: document.getElementById('leaf-modal'),
       modalThemeBadge: document.getElementById('modal-theme-badge'),
-      modalModeBadge: document.getElementById('modal-mode-badge'),
       modalTitle: document.getElementById('modal-title'),
       modalDate: document.getElementById('modal-date'),
       modalReflection: document.getElementById('modal-reflection'),
+      modalTagsRow: document.getElementById('modal-tags-row'),
       modalDeleteWrap: document.getElementById('modal-delete-wrap'),
       btnDeleteLeaf: document.getElementById('btn-delete-leaf'),
       modalDeleteConfirm: document.getElementById('modal-delete-confirm'),
@@ -1072,32 +911,149 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
       btnCloseLeafModal: document.getElementById('btn-close-leaf-modal'),
       btnDoneLeafModal: document.getElementById('btn-done-leaf-modal'),
 
-      // Setup Modal
-      setupModal: document.getElementById('setup-modal'),
-      setupModalTitle: document.getElementById('setup-modal-title'),
-      setupModalSubtitle: document.getElementById('setup-modal-subtitle'),
-      setupModalBody: document.getElementById('setup-modal-body'),
-      setupCopyDomainRow: document.getElementById('setup-copy-domain-row'),
-      setupDomainText: document.getElementById('setup-domain-text'),
-      btnCopyDomain: document.getElementById('btn-copy-domain'),
-      btnFallbackGuestSync: document.getElementById('btn-fallback-guest-sync'),
-      btnCloseSetupModal: document.getElementById('btn-close-setup-modal'),
-      btnOkSetupModal: document.getElementById('btn-ok-setup-modal'),
-
-      // Worker Modal
-      workerModal: document.getElementById('worker-modal'),
-      inputWorkerUrl: document.getElementById('input-worker-url'),
-      btnSaveWorkerUrl: document.getElementById('btn-save-worker-url'),
-      btnClearWorkerUrl: document.getElementById('btn-clear-worker-url'),
-      btnCancelWorkerModal: document.getElementById('btn-cancel-worker-modal'),
-      btnCloseWorkerModal: document.getElementById('btn-close-worker-modal'),
-
-      // Toast
       toastContainer: document.getElementById('toast-container')
     };
 
     /* =========================================================================
-     * 5. UI UTILITIES (TOASTS, CLIPBOARD, DATE FORMATTING)
+     * 3. VIEW SWITCHING (LOGIN PAGE <-> MAIN APP SHELL)
+     * ========================================================================= */
+    function showLoginPage() {
+      els.appShell.classList.add('hidden');
+      els.appShell.classList.remove('flex');
+      els.loginPage.classList.remove('hidden');
+      els.loginPage.classList.add('flex');
+      els.loginFeedback.classList.add('hidden');
+    }
+
+    function showAppShell() {
+      els.loginPage.classList.add('hidden');
+      els.loginPage.classList.remove('flex');
+      els.appShell.classList.remove('hidden');
+      els.appShell.classList.add('flex');
+      updateHeaderAuthUI();
+    }
+
+    function updateHeaderAuthUI() {
+      if (currentUser) {
+        els.userPillDot.className = 'w-2 h-2 rounded-full bg-[#059669] shrink-0';
+        els.userPillLabel.textContent = currentUser.email || 'Signed In';
+        els.btnHeaderAuthLabel.textContent = 'Sign Out';
+      } else {
+        els.userPillDot.className = 'w-2 h-2 rounded-full bg-[#f59e0b] shrink-0';
+        els.userPillLabel.textContent = 'Guest';
+        els.btnHeaderAuthLabel.textContent = 'Sign In';
+      }
+    }
+
+    function showLoginFeedback(message, isError = true) {
+      els.loginFeedback.textContent = message;
+      els.loginFeedback.className = isError
+        ? 'px-3.5 py-2.5 rounded-xl text-xs leading-relaxed bg-[#FFE4E6] text-[#9F1239]'
+        : 'px-3.5 py-2.5 rounded-xl text-xs leading-relaxed bg-[#D1FAE5] text-[#065F46]';
+      els.loginFeedback.classList.remove('hidden');
+    }
+
+    function setLoginMode(mode) {
+      loginMode = mode;
+      const isSignIn = mode === 'signin';
+      els.loginTabSignin.className = isSignIn
+        ? 'py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
+      els.loginTabSignup.className = !isSignIn
+        ? 'py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer'
+        : 'py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
+      els.btnLoginSubmit.textContent = isSignIn ? 'Sign In' : 'Create Account';
+      els.loginPassword.autocomplete = isSignIn ? 'current-password' : 'new-password';
+      els.loginFeedback.classList.add('hidden');
+    }
+
+    els.loginTabSignin.addEventListener('click', () => setLoginMode('signin'));
+    els.loginTabSignup.addEventListener('click', () => setLoginMode('signup'));
+
+    els.loginEmailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabase) {
+        showLoginFeedback(
+          'Account sign-in is temporarily unavailable. You can continue as a guest in the meantime.',
+          true
+        );
+        return;
+      }
+
+      const email = els.loginEmail.value.trim();
+      const password = els.loginPassword.value;
+      const origLabel = els.btnLoginSubmit.textContent;
+      els.btnLoginSubmit.disabled = true;
+      els.btnLoginSubmit.textContent = loginMode === 'signin' ? 'Signing in...' : 'Creating account...';
+      els.loginFeedback.classList.add('hidden');
+
+      try {
+        if (loginMode === 'signin') {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        } else {
+          const { data, error } = await supabase.auth.signUp({ email, password });
+          if (error) throw error;
+          if (!data?.session) {
+            showLoginFeedback(
+              'Account created! Please check your email inbox to confirm your address before signing in.',
+              false
+            );
+          }
+        }
+      } catch (err) {
+        showLoginFeedback(err?.message || 'Unable to sign in. Please check your details and try again.', true);
+      } finally {
+        els.btnLoginSubmit.disabled = false;
+        els.btnLoginSubmit.textContent = origLabel;
+      }
+    });
+
+    els.btnGoogleOauth.addEventListener('click', async () => {
+      if (!supabase) {
+        showLoginFeedback(
+          'Account sign-in is temporarily unavailable. You can continue as a guest in the meantime.',
+          true
+        );
+        return;
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (error) showLoginFeedback(error.message, true);
+    });
+
+    els.btnContinueGuest.addEventListener('click', async () => {
+      isGuestMode = true;
+      currentUser = null;
+      realEntries = await StorageAdapter.loadEntries();
+      showAppShell();
+      renderAllViews();
+    });
+
+    els.btnHeaderAuth.addEventListener('click', async () => {
+      if (currentUser && supabase) {
+        localStorage.removeItem(LOCAL_KEY);
+        await supabase.auth.signOut();
+        currentUser = null;
+        isGuestMode = false;
+        realEntries = [];
+        activeHighlight = null;
+        showLoginPage();
+        showToast('Signed out cleanly.', '👋');
+        return;
+      }
+      // Guest mode -> return to Login Page
+      isGuestMode = false;
+      showLoginPage();
+    });
+
+    /* =========================================================================
+     * 4. UTILITIES (TOASTS & DATE HELPERS)
      * ========================================================================= */
     let toastTimer = null;
     function showToast(message, icon = '🌿') {
@@ -1119,26 +1075,9 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
       }, 3200);
     }
 
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function formatDate(isoOrMs) {
       try {
-        document.execCommand('copy');
-        showToast('Copied to clipboard!', '📋');
-      } catch {
-        showToast('Please select and copy manually.', 'ℹ️');
-      } finally {
-        document.body.removeChild(ta);
-      }
-    }
-
-    function formatDate(ts) {
-      try {
-        return new Date(ts).toLocaleDateString(undefined, {
+        return new Date(isoOrMs).toLocaleDateString(undefined, {
           month: 'short',
           day: 'numeric',
           year: 'numeric'
@@ -1148,8 +1087,16 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
       }
     }
 
+    function toDayKey(dateLike) {
+      const d = new Date(dateLike);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     /* =========================================================================
-     * 6. TREE RENDERER (PROCEDURAL SVG NOW; ASSET-SWAPPABLE FOR PNGs LATER)
+     * 5. INTERACTIVE TREE RENDERER
      * ========================================================================= */
     function renderTreeArtwork() {
       if (ASSET_CONFIG.useCustomImages) {
@@ -1166,34 +1113,27 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
 
       els.treeArtworkLayer.innerHTML = `
         <svg viewBox="0 0 400 320" class="w-full h-full" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <!-- Soft Canopy Mist Shapes -->
-          <ellipse cx="200" cy="118" rx="132" ry="84" fill="#DCE9DE" opacity="0.65" />
-          <ellipse cx="148" cy="132" rx="76" ry="54" fill="#CEE1D2" opacity="0.55" />
+          <ellipse cx="200" cy="118" rx="134" ry="86" fill="#DCE9DE" opacity="0.65" />
+          <ellipse cx="146" cy="132" rx="76" ry="54" fill="#CEE1D2" opacity="0.55" />
           <ellipse cx="254" cy="128" rx="78" ry="54" fill="#CEE1D2" opacity="0.55" />
           <ellipse cx="200" cy="84" rx="82" ry="50" fill="#E5EFE6" opacity="0.6" />
 
-          <!-- Gentle Hill -->
           <path d="M0 296 Q200 264 400 296 L400 320 L0 320 Z" fill="#DFE7D8" />
           <path d="M55 304 Q200 282 345 304 L345 320 L55 320 Z" fill="#CFDDC5" opacity="0.7" />
 
-          <!-- Trunk & Organic Branches -->
           <g fill="none" stroke="#6E5544" stroke-linecap="round" stroke-linejoin="round">
             <path d="M192 298 C194 252, 195 210, 197 166 C198 142, 198 118, 200 94" stroke-width="14" />
             <path d="M208 298 C206 252, 205 210, 203 166" stroke-width="11" stroke="#5E4738" />
-            <!-- Roots -->
             <path d="M195 292 C182 296, 170 300, 158 302" stroke-width="6" />
             <path d="M206 292 C220 296, 232 300, 245 302" stroke-width="6" />
-            <!-- Left Branches -->
             <path d="M196 184 C170 172, 142 162, 114 148" stroke-width="7.5" />
             <path d="M150 165 C136 146, 124 128, 112 110" stroke-width="4.5" />
             <path d="M197 148 C176 130, 156 112, 138 88" stroke-width="5.5" />
             <path d="M168 122 C164 102, 162 84, 164 68" stroke-width="3.5" />
-            <!-- Right Branches -->
             <path d="M204 178 C232 166, 260 156, 288 140" stroke-width="7.5" />
             <path d="M250 158 C264 140, 276 122, 288 104" stroke-width="4.5" />
             <path d="M203 142 C224 124, 244 106, 262 84" stroke-width="5.5" />
             <path d="M234 116 C238 96, 240 78, 238 64" stroke-width="3.5" />
-            <!-- Crown Twig -->
             <path d="M200 112 C198 92, 198 72, 200 54" stroke-width="4" />
           </g>
         </svg>
@@ -1201,46 +1141,82 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
     }
 
     function createLeafMarkup(themeKey) {
-      const theme = ASSET_CONFIG.themes[themeKey] || ASSET_CONFIG.themes.joy;
+      const meta = THEME_META[themeKey] || THEME_META.joy;
       if (ASSET_CONFIG.useCustomImages) {
-        return `<img src="${theme.image}" alt="${theme.label} leaf" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs" />`;
+        const src = ASSET_CONFIG.leaves[themeKey] || ASSET_CONFIG.leaves.joy;
+        return `<img src="${src}" alt="${meta.short} leaf" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs" />`;
       }
       return `
         <svg class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-xs" viewBox="0 0 40 40" fill="none">
-          <path d="M20 4 C31 9, 34 22, 20 35 C6 22, 9 9, 20 4 Z" fill="${theme.color}" stroke="${theme.stroke}" stroke-width="1.6" />
+          <path d="M20 4 C31 9, 34 22, 20 35 C6 22, 9 9, 20 4 Z" fill="${meta.color}" stroke="${meta.stroke}" stroke-width="1.6" />
           <path d="M20 9 L20 33" stroke="#FAF7F2" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
           <path d="M20 17 L25 13 M20 23 L14.5 19 M20 26 L25.5 22" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
         </svg>
       `;
     }
 
-    function getDisplayedEntries() {
-      const source = realEntries.length > 0 ? realEntries : SAMPLE_ENTRIES;
-      if (activeFilter === 'all') return source;
-      return source.filter((e) => e.theme === activeFilter);
+    function entryMatchesHighlight(entry) {
+      if (!activeHighlight) return true;
+      if (activeHighlight.type === 'tag') {
+        return Array.isArray(entry.tags) && entry.tags.includes(activeHighlight.value);
+      }
+      if (activeHighlight.type === 'keyword') {
+        const haystack = `${entry.title} ${entry.reflection}`.toLowerCase();
+        return haystack.includes(activeHighlight.value.toLowerCase());
+      }
+      return true;
+    }
+
+    function setTreeHighlight(type, value) {
+      if (activeHighlight && activeHighlight.type === type && activeHighlight.value === value) {
+        activeHighlight = null;
+      } else {
+        activeHighlight = { type, value };
+      }
+      renderTree();
     }
 
     function renderTree() {
       const showingSamples = realEntries.length === 0;
-      const entriesToShow = getDisplayedEntries();
+      const source = showingSamples ? SAMPLE_ENTRIES : realEntries;
+      const filtered = activeThemeFilter === 'all'
+        ? source
+        : source.filter((e) => e.theme === activeThemeFilter);
 
       els.sampleIndicator.classList.toggle('hidden', !showingSamples);
       const count = realEntries.length;
       els.leafCountText.textContent = `${count} ${count === 1 ? 'leaf' : 'leaves'} planted`;
 
-      els.treeLeavesLayer.innerHTML = '';
+      if (activeHighlight) {
+        els.treeHighlightBar.classList.remove('hidden');
+        els.treeHighlightBar.classList.add('flex');
+        els.treeHighlightLabel.textContent =
+          activeHighlight.type === 'tag'
+            ? `Tag: ${activeHighlight.value}`
+            : `Word: "${activeHighlight.value}"`;
+      } else {
+        els.treeHighlightBar.classList.add('hidden');
+        els.treeHighlightBar.classList.remove('flex');
+      }
 
-      // Render oldest-to-newest on branch anchors so earlier leaves keep stable positions
-      const chronological = [...entriesToShow].reverse();
+      els.treeLeavesLayer.innerHTML = '';
+      const chronological = [...filtered].reverse();
+
       chronological.forEach((entry, idx) => {
         const anchor = BRANCH_ANCHORS[idx % BRANCH_ANCHORS.length];
-        const ringOffset = Math.floor(idx / BRANCH_ANCHORS.length);
-        const jitterX = ringOffset ? ((idx % 2 === 0 ? 1 : -1) * (ringOffset * 2.5)) : 0;
-        const jitterY = ringOffset ? ((idx % 3 === 0 ? -1 : 1) * (ringOffset * 2)) : 0;
+        const ring = Math.floor(idx / BRANCH_ANCHORS.length);
+        const jitterX = ring ? ((idx % 2 === 0 ? 1 : -1) * ring * 2.4) : 0;
+        const jitterY = ring ? ((idx % 3 === 0 ? -1 : 1) * ring * 2.0) : 0;
+
+        const matches = entryMatchesHighlight(entry);
+        let stateClass = '';
+        if (activeHighlight) {
+          stateClass = matches ? ' highlighted' : ' dimmed';
+        }
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `leaf-node cursor-pointer p-0.5 rounded-full${entry.id === newlyPlantedId ? ' just-planted' : ''}`;
+        btn.className = `leaf-node cursor-pointer p-0.5 rounded-full${entry.id === newlyPlantedId ? ' just-planted' : ''}${stateClass}`;
         btn.style.left = `${Math.min(88, Math.max(12, anchor.xPct + jitterX))}%`;
         btn.style.top = `${Math.min(64, Math.max(12, anchor.yPct + jitterY))}%`;
         btn.style.setProperty('--leaf-rot', `${anchor.rot}deg`);
@@ -1255,456 +1231,467 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
       });
 
       newlyPlantedId = null;
-      renderRecentList(entriesToShow);
     }
 
-    function renderRecentList(entries) {
-      els.recentEntriesList.innerHTML = '';
-      const latest = entries.slice(0, 4);
+    /* =========================================================================
+     * 6. BROWSER-SIDE INSIGHTS & VISUALIZATION ENGINE
+     * ========================================================================= */
+    function getEntriesForTimeframe() {
+      const list = realEntries;
+      if (activeTimeframe === 'all') return list;
+      const days = Number(activeTimeframe);
+      const cutoff = Date.now() - days * 86400000;
+      return list.filter((e) => new Date(e.created_at).getTime() >= cutoff);
+    }
 
-      if (latest.length === 0) {
-        els.recentEntriesList.innerHTML =
-          '<p class="col-span-full text-xs text-[#5C6E66] py-3 text-center bg-[#FAF7F2] rounded-2xl">No leaves match this theme yet.</p>';
+    function extractTopKeywords(entries, maxWords = 12) {
+      const counts = new Map();
+      const segmenter =
+        typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+          ? new Intl.Segmenter(undefined, { granularity: 'word' })
+          : null;
+
+      for (const entry of entries) {
+        const text = `${entry.title || ''} ${entry.reflection || ''}`.toLowerCase();
+        const tokens = segmenter
+          ? Array.from(segmenter.segment(text))
+              .filter((s) => s.isWordLike)
+              .map((s) => s.segment)
+          : text.split(/[^a-z0-9\u4e00-\u9fff]+/);
+
+        for (const word of tokens) {
+          const isChinese = /[\u4e00-\u9fff]/.test(word);
+          if ((!isChinese && word.length < 3) || (isChinese && word.length < 2)) continue;
+          if (STOP_WORDS.has(word) || /^\d+$/.test(word)) continue;
+          counts.set(word, (counts.get(word) || 0) + 1);
+        }
+      }
+
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, maxWords)
+        .map(([word, count]) => ({ word, count }));
+    }
+
+    function calculateStreak(entries) {
+      if (entries.length === 0) return 0;
+      const days = new Set(entries.map((e) => toDayKey(e.created_at)));
+      let streak = 0;
+      const cursor = new Date();
+
+      while (true) {
+        const key = toDayKey(cursor);
+        if (days.has(key)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else if (streak === 0) {
+          cursor.setDate(cursor.getDate() - 1);
+          if (!days.has(toDayKey(cursor))) break;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderInsights() {
+      const entries = getEntriesForTimeframe();
+      const total = entries.length;
+      const streak = calculateStreak(realEntries);
+      const activeDays = new Set(entries.map((e) => toDayKey(e.created_at))).size;
+
+      els.metricTotal.textContent = String(total);
+      els.metricStreak.textContent = String(streak);
+      els.metricActiveDays.textContent = String(activeDays);
+      els.donutCenterCount.textContent = String(total);
+
+      if (total === 0) {
+        els.insightSummaryText.textContent =
+          'Plant your first few gratitude leaves to uncover your personal themes, top pillars, and daily rhythm.';
+        els.themeDonut.style.background = '#E5E7EB';
+        els.themeLegend.innerHTML =
+          '<p class="text-xs text-[#5C6E66]">No leaves in this timeframe yet.</p>';
+        els.topicPillarsList.innerHTML =
+          '<p class="text-xs text-[#5C6E66] py-2">Select topic tags when planting leaves to see your top pillars here.</p>';
+        els.keywordCloud.innerHTML =
+          '<p class="text-xs text-[#5C6E66]">Your most-mentioned words will appear here automatically.</p>';
+        renderHeatmap(realEntries);
         return;
       }
 
-      latest.forEach((entry) => {
-        const theme = ASSET_CONFIG.themes[entry.theme] || ASSET_CONFIG.themes.joy;
+      // 1. Theme counts & percentages
+      const counts = { warmth: 0, joy: 0, growth: 0 };
+      entries.forEach((e) => {
+        if (counts[e.theme] !== undefined) counts[e.theme]++;
+      });
+      const warmthPct = Math.round((counts.warmth / total) * 100);
+      const joyPct = Math.round((counts.joy / total) * 100);
+      const growthPct = Math.max(0, 100 - warmthPct - joyPct);
+
+      const topThemeKey = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+      const topThemePct = Math.round((counts[topThemeKey] / total) * 100);
+
+      // 2. Topic tag counts
+      const tagCounts = new Map();
+      entries.forEach((e) => {
+        (e.tags || []).forEach((t) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+      });
+      const topTags = Array.from(tagCounts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+
+      // 3. Keywords
+      const topWords = extractTopKeywords(entries, 12);
+
+      // 4. Plain-language summary
+      const tagPreview = topTags.slice(0, 2).map(([t]) => t).join(' and ');
+      const wordPreview = topWords.slice(0, 3).map((w) => `"${w.word}"`).join(', ');
+      let summary = `Across ${total} ${total === 1 ? 'leaf' : 'leaves'}`;
+      if (streak > 1) summary += ` (${streak}-day streak)`;
+      summary += `, you appreciate ${THEME_META[topThemeKey].label} the most (${topThemePct}%)`;
+      if (tagPreview) summary += `—led by ${tagPreview}`;
+      if (wordPreview) summary += `, frequently mentioning ${wordPreview}`;
+      summary += '.';
+      els.insightSummaryText.textContent = summary;
+
+      // 5. Pure CSS conic-gradient Donut Chart
+      const s1 = warmthPct;
+      const s2 = warmthPct + joyPct;
+      els.themeDonut.style.background = `conic-gradient(
+        ${THEME_META.warmth.color} 0% ${s1}%,
+        ${THEME_META.joy.color} ${s1}% ${s2}%,
+        ${THEME_META.growth.color} ${s2}% 100%
+      )`;
+
+      els.themeLegend.innerHTML = [
+        ['warmth', warmthPct],
+        ['joy', joyPct],
+        ['growth', growthPct]
+      ]
+        .map(
+          ([k, pct]) => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${THEME_META[k].color}"></span>
+            <span class="font-medium text-[#24332C]">${THEME_META[k].label}</span>
+          </div>
+          <span class="font-semibold text-[#2D4A3E]">${pct}% <span class="font-normal text-[#5C6E66]">(${counts[k]})</span></span>
+        </div>
+      `
+        )
+        .join('');
+
+      // 6. Top Topic Pillars (clickable horizontal bars)
+      els.topicPillarsList.innerHTML = '';
+      if (topTags.length === 0) {
+        els.topicPillarsList.innerHTML =
+          '<p class="text-xs text-[#5C6E66]">Tap topic chips when planting leaves to build your pillar bars.</p>';
+      } else {
+        const maxTagCount = topTags[0][1];
+        topTags.forEach(([tag, count]) => {
+          const pct = Math.round((count / maxTagCount) * 100);
+          const isActive = activeHighlight?.type === 'tag' && activeHighlight?.value === tag;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-2 rounded-xl border transition cursor-pointer ${
+            isActive
+              ? 'bg-[#EBF1EE] border-[#2D4A3E]'
+              : 'bg-[#FAF7F2]/70 hover:bg-[#EBF1EE]/60 border-[#2D4A3E]/8'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-[#2D4A3E]">${tag}</span>
+              <span class="text-[#5C6E66]">${count} ${count === 1 ? 'leaf' : 'leaves'}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#2D4A3E]/10 overflow-hidden">
+              <div class="h-full rounded-full bg-[#2D4A3E]" style="width:${pct}%"></div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            setTreeHighlight('tag', tag);
+            renderInsights();
+          });
+          els.topicPillarsList.appendChild(btn);
+        });
+      }
+
+      // 7. Clickable Keyword Cloud
+      els.keywordCloud.innerHTML = '';
+      if (topWords.length === 0) {
+        els.keywordCloud.innerHTML =
+          '<p class="text-xs text-[#5C6E66]">Write a few more reflections to reveal recurring keywords.</p>';
+      } else {
+        const maxFreq = topWords[0].count;
+        topWords.forEach(({ word, count }) => {
+          const fontSize = 11 + Math.round((count / maxFreq) * 7);
+          const isActive = activeHighlight?.type === 'keyword' && activeHighlight?.value === word;
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.style.fontSize = `${fontSize}px`;
+          pill.className = `px-2.5 py-1 rounded-full border transition cursor-pointer ${
+            isActive
+              ? 'bg-[#2D4A3E] text-white border-[#2D4A3E]'
+              : 'bg-[#FAF7F2] hover:bg-[#EBF1EE] text-[#2D4A3E] border-[#2D4A3E]/12'
+          }`;
+          pill.textContent = `${word} ×${count}`;
+          pill.addEventListener('click', () => {
+            setTreeHighlight('keyword', word);
+            renderInsights();
+          });
+          els.keywordCloud.appendChild(pill);
+        });
+      }
+
+      // 8. 28-Day Heatmap
+      renderHeatmap(realEntries);
+    }
+
+    function renderHeatmap(entries) {
+      const dayCounts = {};
+      entries.forEach((e) => {
+        const key = toDayKey(e.created_at);
+        dayCounts[key] = (dayCounts[key] || 0) + 1;
+      });
+
+      const cells = [];
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = toDayKey(d);
+        const c = dayCounts[key] || 0;
+        const bg =
+          c === 0 ? '#E5E7EB' : c === 1 ? '#A7F3D0' : c === 2 ? '#34D399' : '#059669';
+        cells.push(
+          `<div title="${key}: ${c} ${c === 1 ? 'leaf' : 'leaves'}" class="aspect-square rounded-md transition-transform hover:scale-110" style="background:${bg};"></div>`
+        );
+      }
+      els.activityHeatmap.innerHTML = cells.join('');
+    }
+
+    /* =========================================================================
+     * 7. JOURNAL LIST RENDERER
+     * ========================================================================= */
+    function renderJournalList() {
+      const q = (els.journalSearch.value || '').trim().toLowerCase();
+      const source = realEntries.length > 0 ? realEntries : SAMPLE_ENTRIES;
+      const filtered = source.filter((e) => {
+        if (!q) return true;
+        const hay = `${e.title} ${e.reflection} ${(e.tags || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      els.journalListContainer.innerHTML = '';
+      if (filtered.length === 0) {
+        els.journalListContainer.innerHTML =
+          '<p class="text-xs text-[#5C6E66] text-center py-8 bg-[#FAF7F2] rounded-2xl">No matching leaves found.</p>';
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const meta = THEME_META[entry.theme] || THEME_META.joy;
         const card = document.createElement('button');
         card.type = 'button';
         card.className =
-          'text-left p-3 rounded-2xl bg-[#FAF7F2]/80 hover:bg-[#EBF1EE]/70 border border-[#2D4A3E]/8 transition cursor-pointer space-y-1';
+          'w-full text-left p-3.5 rounded-2xl bg-[#FAF7F2]/80 hover:bg-[#EBF1EE]/70 border border-[#2D4A3E]/10 transition cursor-pointer space-y-1.5';
 
-        const topRow = document.createElement('div');
-        topRow.className = 'flex items-center justify-between gap-2';
-
-        const badge = document.createElement('span');
-        badge.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold ${theme.badgeBg} ${theme.badgeText}`;
-        badge.textContent = entry.isSample ? `${theme.label} · Sample` : theme.label;
-
-        const dateEl = document.createElement('span');
-        dateEl.className = 'text-[10px] text-[#5C6E66]';
-        dateEl.textContent = formatDate(entry.createdAt);
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2';
+        top.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.badgeBg} ${meta.badgeText}">
+            ${entry.isSample ? `${meta.short} · Sample` : meta.short}
+          </span>
+          <span class="text-[11px] text-[#5C6E66]">${formatDate(entry.created_at)}</span>
+        `;
 
         const titleEl = document.createElement('p');
-        titleEl.className = 'text-xs font-semibold text-[#2D4A3E] truncate';
+        titleEl.className = 'text-sm font-semibold text-[#2D4A3E]';
         titleEl.textContent = entry.title;
 
-        const snippetEl = document.createElement('p');
-        snippetEl.className = 'text-[11px] text-[#5C6E66] line-clamp-2 leading-relaxed';
-        snippetEl.textContent = entry.reflection;
+        const textEl = document.createElement('p');
+        textEl.className = 'text-xs text-[#5C6E66] line-clamp-2 leading-relaxed';
+        textEl.textContent = entry.reflection;
 
-        topRow.appendChild(badge);
-        topRow.appendChild(dateEl);
-        card.appendChild(topRow);
+        card.appendChild(top);
         card.appendChild(titleEl);
-        card.appendChild(snippetEl);
+        card.appendChild(textEl);
+
+        if (entry.tags && entry.tags.length > 0) {
+          const tagsWrap = document.createElement('div');
+          tagsWrap.className = 'flex flex-wrap gap-1 pt-0.5';
+          entry.tags.forEach((t) => {
+            const chip = document.createElement('span');
+            chip.className = 'px-2 py-0.5 rounded-full text-[10px] bg-white border border-[#2D4A3E]/10 text-[#5C6E66]';
+            chip.textContent = t;
+            tagsWrap.appendChild(chip);
+          });
+          card.appendChild(tagsWrap);
+        }
+
         card.addEventListener('click', () => openLeafModal(entry));
-        els.recentEntriesList.appendChild(card);
+        els.journalListContainer.appendChild(card);
       });
     }
 
-    async function plantEntry({ title, reflection, theme, mode }) {
-      const cleanReflection = String(reflection || '').trim();
-      if (!cleanReflection) return;
+    function renderAllViews() {
+      renderTree();
+      renderInsights();
+      renderJournalList();
+    }
 
-      const cleanTitle =
-        String(title || '').trim() ||
-        extractHighlightSnippet(cleanReflection).replace(/\.{3}$/, '');
+    /* =========================================================================
+     * 8. PLANT LEAF FORM, TOPIC CHIPS, GUIDE & TABS
+     * ========================================================================= */
+    function renderTopicChips() {
+      els.topicChipsContainer.innerHTML = '';
+      TOPIC_CHIPS.forEach((tag) => {
+        const isSelected = selectedTags.has(tag);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'px-3 py-1 rounded-full text-xs font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
+          : 'px-3 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] hover:bg-[#EBF1EE] text-[#43554D] border border-[#2D4A3E]/12 transition cursor-pointer';
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+          if (selectedTags.has(tag)) selectedTags.delete(tag);
+          else selectedTags.add(tag);
+          renderTopicChips();
+        });
+        els.topicChipsContainer.appendChild(btn);
+      });
+    }
 
-      const validTheme = ASSET_CONFIG.themes[theme] ? theme : 'joy';
+    els.plantLeafForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const reflection = els.entryReflection.value.trim();
+      if (!reflection) return;
+
+      const rawTitle = els.entryTitle.value.trim();
+      const fallbackTitle = reflection.split(/[.!?]/)[0].trim().slice(0, 56);
+      const title = rawTitle || fallbackTitle || 'A Moment of Gratitude';
+      const themeInput = els.plantLeafForm.querySelector('input[name="entry-theme"]:checked');
+      const theme = themeInput ? themeInput.value : 'warmth';
+
       const entry = {
         id: `leaf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        title: cleanTitle,
-        reflection: cleanReflection,
-        theme: validTheme,
-        mode: mode === 'guided' ? 'guided' : 'direct',
-        createdAt: Date.now()
+        title,
+        reflection,
+        theme,
+        tags: Array.from(selectedTags),
+        created_at: new Date().toISOString()
       };
 
       try {
         await StorageAdapter.saveEntry(entry);
         realEntries.unshift(entry);
         newlyPlantedId = entry.id;
-        activeFilter = 'all';
-        updateFilterPillUI();
-        renderTree();
+        activeThemeFilter = 'all';
+        activeHighlight = null;
+        updateThemeFilterUI();
+
+        els.entryTitle.value = '';
+        els.entryReflection.value = '';
+        selectedTags.clear();
+        renderTopicChips();
+        renderAllViews();
         showToast('A new gratitude leaf bloomed on your tree!', '🌿');
       } catch (err) {
-        console.error('Error saving entry:', err);
-        showToast('Could not save leaf. Please try again.', '⚠️');
+        console.error('Error planting leaf:', err);
+        showToast('Could not save leaf. Please check your connection.', '⚠️');
       }
-    }
-
-    /* =========================================================================
-     * 7. FILTER PILLS, GUIDE ACCORDION & MODE TABS
-     * ========================================================================= */
-    function updateFilterPillUI() {
-      els.filterPills.forEach((btn) => {
-        const isSelected = btn.dataset.filter === activeFilter;
-        btn.className = isSelected
-          ? 'filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
-          : 'filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#EBF1EE] hover:text-[#2D4A3E] transition cursor-pointer';
-      });
-    }
-
-    els.filterPills.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        updateFilterPillUI();
-        renderTree();
-      });
     });
 
     els.btnToggleGuide.addEventListener('click', () => {
-      const isHidden = els.guideContent.classList.toggle('hidden');
-      els.btnToggleGuide.setAttribute('aria-expanded', String(!isHidden));
-      els.guideChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      const hidden = els.guideContent.classList.toggle('hidden');
+      els.btnToggleGuide.setAttribute('aria-expanded', String(!hidden));
+      els.guideChevron.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
-    function switchJournalTab(tab) {
-      const isDirect = tab === 'direct';
-      els.panelDirect.classList.toggle('hidden', !isDirect);
-      els.panelGuided.classList.toggle('hidden', isDirect);
-
-      els.tabDirect.className = isDirect
-        ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer'
-        : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
-
-      els.tabGuided.className = !isDirect
-        ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer'
-        : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
-    }
-
-    els.tabDirect.addEventListener('click', () => switchJournalTab('direct'));
-    els.tabGuided.addEventListener('click', () => switchJournalTab('guided'));
-
-    /* =========================================================================
-     * 8. MODE 1 HANDLER: DIRECT WRITE
-     * ========================================================================= */
-    els.panelDirect.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const reflection = els.directReflection.value.trim();
-      if (!reflection) return;
-
-      const title = els.directTitle.value.trim();
-      const themeInput = els.panelDirect.querySelector('input[name="direct-theme"]:checked');
-      const theme = themeInput ? themeInput.value : 'warmth';
-
-      await plantEntry({ title, reflection, theme, mode: 'direct' });
-      els.directTitle.value = '';
-      els.directReflection.value = '';
+    els.btnInspireMe.addEventListener('click', () => {
+      els.promptText.textContent = REFLECTION_PROMPTS[promptIndex % REFLECTION_PROMPTS.length];
+      promptIndex++;
+      els.promptBanner.classList.remove('hidden');
     });
 
-    /* =========================================================================
-     * 9. MODE 2 HANDLER: AI-GUIDED REFLECTION & DISTILL REVIEW
-     * ========================================================================= */
-    function updateAiModeUI() {
-      const isLive = aiMode === 'live';
-      const hasWorker = Boolean(getActiveWorkerUrl());
-
-      els.btnModeCoach.className = !isLive
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
-
-      els.btnModeLive.className = isLive
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
-
-      els.workerStatusDot.className = hasWorker
-        ? 'w-1.5 h-1.5 rounded-full bg-[#3D7A5D]'
-        : 'w-1.5 h-1.5 rounded-full bg-[#D99B26]';
-      els.workerStatusLabel.textContent = hasWorker ? 'Worker Connected' : 'Worker URL';
-    }
-
-    function setAiMode(mode, silent = false) {
-      aiMode = mode === 'live' ? 'live' : 'coach';
-      localStorage.setItem(AI_MODE_STORAGE_KEY, aiMode);
-      updateAiModeUI();
-      if (!silent) {
-        showToast(
-          aiMode === 'coach'
-            ? 'Switched to Built-in Guided Coach (works offline & in HK).'
-            : 'Switched to Live AI mode.',
-          aiMode === 'coach' ? '🌿' : '✨'
-        );
-      }
-    }
-
-    els.btnModeCoach.addEventListener('click', () => setAiMode('coach'));
-    els.btnModeLive.addEventListener('click', () => setAiMode('live'));
-
-    function openWorkerModal() {
-      els.inputWorkerUrl.value = getActiveWorkerUrl();
-      els.workerModal.classList.remove('hidden');
-      els.workerModal.classList.add('flex');
-      els.inputWorkerUrl.focus();
-    }
-
-    function closeWorkerModal() {
-      els.workerModal.classList.add('hidden');
-      els.workerModal.classList.remove('flex');
-    }
-
-    els.btnOpenWorkerModal.addEventListener('click', openWorkerModal);
-    els.btnCloseWorkerModal.addEventListener('click', closeWorkerModal);
-    els.btnCancelWorkerModal.addEventListener('click', closeWorkerModal);
-    els.workerModal.addEventListener('click', (e) => {
-      if (e.target === els.workerModal) closeWorkerModal();
-    });
-
-    els.btnSaveWorkerUrl.addEventListener('click', () => {
-      const url = els.inputWorkerUrl.value.trim();
-      if (url && !/^https?:\/\//i.test(url)) {
-        showToast('Please enter a valid https:// Worker URL.', '⚠️');
-        return;
-      }
-      if (url) {
-        localStorage.setItem(WORKER_URL_STORAGE_KEY, url);
-        setAiMode('live', true);
-        showToast('Cloudflare Worker URL saved! Live AI will use it now.', '☁️');
-      } else {
-        localStorage.removeItem(WORKER_URL_STORAGE_KEY);
-        updateAiModeUI();
-        showToast('Cleared custom Worker URL.', 'ℹ️');
-      }
-      closeWorkerModal();
-    });
-
-    els.btnClearWorkerUrl.addEventListener('click', () => {
-      els.inputWorkerUrl.value = '';
-      localStorage.removeItem(WORKER_URL_STORAGE_KEY);
-      updateAiModeUI();
-      showToast('Custom Worker URL cleared.', 'ℹ️');
-      closeWorkerModal();
-    });
-
-    function appendChatBubble(text, role) {
-      const row = document.createElement('div');
-      row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
-
-      const bubble = document.createElement('div');
-      bubble.className =
-        role === 'user'
-          ? 'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-[#2D4A3E] text-white text-sm leading-relaxed whitespace-pre-wrap shadow-xs'
-          : 'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-[#2D4A3E]/10 text-[#24332C] text-sm leading-relaxed whitespace-pre-wrap shadow-xs';
-      bubble.textContent = text;
-
-      row.appendChild(bubble);
-      els.aiChatMessages.appendChild(row);
-      els.aiChatMessages.scrollTop = els.aiChatMessages.scrollHeight;
-      return bubble;
-    }
-
-    function appendTypingBubble() {
-      const row = document.createElement('div');
-      row.className = 'flex justify-start';
-
-      const bubble = document.createElement('div');
-      bubble.className =
-        'px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-[#2D4A3E]/10 shadow-xs flex items-center gap-1.5';
-      bubble.innerHTML =
-        '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#2D4A3E]"></span>' +
-        '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#2D4A3E]"></span>' +
-        '<span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#2D4A3E]"></span>';
-
-      row.appendChild(bubble);
-      els.aiChatMessages.appendChild(row);
-      els.aiChatMessages.scrollTop = els.aiChatMessages.scrollHeight;
-      return bubble;
-    }
-
-    function renderWarmErrorInBubble(bubble, err) {
-      bubble.className =
-        'max-w-[92%] px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-[#C86D51]/30 text-[#24332C] text-sm leading-relaxed shadow-xs space-y-2.5';
-      bubble.innerHTML = '';
-
-      const is403 = err?.status === 403 || String(err?.message || '').includes('403');
-      const warmText = document.createElement('p');
-      warmText.textContent = is403
-        ? 'Live AI returned a permission/region block (HTTP 403)—common in Hong Kong or without a Worker proxy. Your thought is safe! Switch to the Built-in Guided Coach right now, or connect your free Cloudflare Worker.'
-        : 'I had a little trouble reaching Live AI just now, but your thought is still here. You can switch to the Built-in Guided Coach right now or connect a Cloudflare Worker.';
-
-      const actionsRow = document.createElement('div');
-      actionsRow.className = 'flex flex-wrap items-center gap-2 pt-0.5';
-
-      const btnSwitchCoach = document.createElement('button');
-      btnSwitchCoach.type = 'button';
-      btnSwitchCoach.className =
-        'px-3 py-1.5 rounded-xl bg-[#2D4A3E] hover:bg-[#223930] text-white text-xs font-semibold transition cursor-pointer';
-      btnSwitchCoach.textContent = 'Switch to Built-in Guided Coach';
-      btnSwitchCoach.addEventListener('click', () => {
-        setAiMode('coach', true);
-        const coachReply = generateBuiltInCoachReply(aiChatHistory);
-        bubble.className =
-          'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-[#2D4A3E]/10 text-[#24332C] text-sm leading-relaxed shadow-xs whitespace-pre-wrap';
-        bubble.textContent = coachReply;
-        aiChatHistory.push({ role: 'model', parts: [{ text: coachReply }] });
-        showToast('Switched to Built-in Guided Coach!', '🌿');
+    function switchWorkspaceTab(tab) {
+      const tabs = [
+        { id: 'plant', btn: els.tabPlant, panel: els.panelPlant },
+        { id: 'insights', btn: els.tabInsights, panel: els.panelInsights },
+        { id: 'journal', btn: els.tabJournal, panel: els.panelJournal }
+      ];
+      tabs.forEach(({ id, btn, panel }) => {
+        const active = id === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'workspace-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2D4A3E] text-white shadow-xs transition cursor-pointer'
+          : 'workspace-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C6E66] hover:text-[#2D4A3E] transition cursor-pointer';
       });
-
-      const btnConnectWorker = document.createElement('button');
-      btnConnectWorker.type = 'button';
-      btnConnectWorker.className =
-        'px-3 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#EBF1EE] border border-[#2D4A3E]/15 text-[#2D4A3E] text-xs font-semibold transition cursor-pointer';
-      btnConnectWorker.textContent = 'Connect Free Cloudflare Worker';
-      btnConnectWorker.addEventListener('click', openWorkerModal);
-
-      actionsRow.appendChild(btnSwitchCoach);
-      actionsRow.appendChild(btnConnectWorker);
-
-      const details = document.createElement('details');
-      details.className = 'text-[11px] text-[#5C6E66] pt-1 border-t border-[#2D4A3E]/10';
-
-      const summary = document.createElement('summary');
-      summary.className = 'cursor-pointer hover:text-[#2D4A3E] select-none';
-      summary.textContent = 'Technical detail';
-
-      const code = document.createElement('div');
-      code.className =
-        'mt-1 font-mono text-[10px] bg-[#FAF7F2] px-2.5 py-1.5 rounded-lg break-words text-[#5C6E66]';
-      code.textContent = err?.message || 'Network or API request failed.';
-
-      details.appendChild(summary);
-      details.appendChild(code);
-      bubble.appendChild(warmText);
-      bubble.appendChild(actionsRow);
-      bubble.appendChild(details);
-      els.aiChatMessages.scrollTop = els.aiChatMessages.scrollHeight;
+      if (tab === 'insights') renderInsights();
+      if (tab === 'journal') renderJournalList();
     }
 
-    function resetAiChat() {
-      aiChatHistory = [];
-      els.aiChatMessages.innerHTML = '';
-      els.distillReviewCard.classList.add('hidden');
-      els.btnDistillLeaf.disabled = true;
-      appendChatBubble(OPENING_AI_MESSAGE, 'model');
+    els.tabPlant.addEventListener('click', () => switchWorkspaceTab('plant'));
+    els.tabInsights.addEventListener('click', () => switchWorkspaceTab('insights'));
+    els.tabJournal.addEventListener('click', () => switchWorkspaceTab('journal'));
+
+    function updateThemeFilterUI() {
+      els.themeFilterPills.forEach((btn) => {
+        const active = btn.dataset.themeFilter === activeThemeFilter;
+        btn.className = active
+          ? 'theme-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
+          : 'theme-filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#EBF1EE] transition cursor-pointer';
+      });
     }
 
-    els.aiChatForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const userText = els.aiChatInput.value.trim();
-      if (!userText) return;
-
-      els.aiChatInput.value = '';
-      els.btnAiSend.disabled = true;
-
-      appendChatBubble(userText, 'user');
-      aiChatHistory.push({ role: 'user', parts: [{ text: userText }] });
-      els.btnDistillLeaf.disabled = false;
-
-      const typingBubble = appendTypingBubble();
-
-      if (aiMode === 'coach') {
-        await new Promise((r) => setTimeout(r, 340));
-        const coachReply = generateBuiltInCoachReply(aiChatHistory);
-        typingBubble.className =
-          'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-[#2D4A3E]/10 text-[#24332C] text-sm leading-relaxed shadow-xs whitespace-pre-wrap';
-        typingBubble.textContent = coachReply;
-        aiChatHistory.push({ role: 'model', parts: [{ text: coachReply }] });
-        els.btnAiSend.disabled = false;
-        els.aiChatInput.focus();
-        return;
-      }
-
-      try {
-        const reply = await callAI(aiChatHistory, SITE_PERSONA);
-        typingBubble.className =
-          'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-[#2D4A3E]/10 text-[#24332C] text-sm leading-relaxed shadow-xs whitespace-pre-wrap';
-        typingBubble.textContent = reply;
-        aiChatHistory.push({ role: 'model', parts: [{ text: reply }] });
-      } catch (err) {
-        console.error('AI-Guided Reflection chat error:', err);
-        renderWarmErrorInBubble(typingBubble, err);
-      } finally {
-        els.btnAiSend.disabled = false;
-        els.aiChatInput.focus();
-      }
+    els.themeFilterPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeThemeFilter = btn.dataset.themeFilter;
+        updateThemeFilterUI();
+        renderTree();
+      });
     });
 
-    els.btnResetChat.addEventListener('click', () => {
-      resetAiChat();
-      showToast('Started a fresh reflection.', '🌱');
+    els.btnClearHighlight.addEventListener('click', () => {
+      activeHighlight = null;
+      renderTree();
+      renderInsights();
     });
 
-    els.btnDistillLeaf.addEventListener('click', async () => {
-      const hasUserTurn = aiChatHistory.some((m) => m.role === 'user');
-      if (!hasUserTurn) return;
-
-      const originalHtml = els.btnDistillLeaf.innerHTML;
-      els.btnDistillLeaf.disabled = true;
-      els.btnDistillLeaf.innerHTML = '<span>🌿</span><span>Crafting your leaf...</span>';
-
-      const openReviewWith = ({ title, reflection, theme }) => {
-        els.distillTitle.value = title || 'A Moment of Gratitude';
-        els.distillReflection.value = reflection || '';
-        els.distillTheme.value = ASSET_CONFIG.themes[theme] ? theme : 'joy';
-        els.distillReviewCard.classList.remove('hidden');
-        els.distillReviewCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      };
-
-      if (aiMode === 'coach') {
-        openReviewWith(distillBuiltInCoach(aiChatHistory));
-        els.btnDistillLeaf.innerHTML = originalHtml;
-        els.btnDistillLeaf.disabled = false;
-        return;
-      }
-
-      const transcript = [
-        `Guide: ${OPENING_AI_MESSAGE}`,
-        ...aiChatHistory.map((m) => `${m.role === 'user' ? 'User' : 'Guide'}: ${m.parts[0].text}`)
-      ].join('\n');
-
-      try {
-        const rawJson = await callAI(
-          [{ role: 'user', parts: [{ text: `Distill this gratitude conversation:\n\n${transcript}` }] }],
-          DISTILL_PROMPT,
-          { isDistill: true }
-        );
-        const parsed = safeParseAIJson(rawJson);
-        openReviewWith(parsed);
-      } catch (err) {
-        console.error('AI Distill error (using local fallback):', err);
-        openReviewWith(distillBuiltInCoach(aiChatHistory));
-        showToast('Prepared your leaf from your words—feel free to edit before planting.', '🌿');
-      } finally {
-        els.btnDistillLeaf.innerHTML = originalHtml;
-        els.btnDistillLeaf.disabled = false;
-      }
+    els.timeframePills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTimeframe = btn.dataset.timeframe;
+        els.timeframePills.forEach((p) => {
+          const active = p.dataset.timeframe === activeTimeframe;
+          p.className = active
+            ? 'timeframe-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#2D4A3E] text-white transition cursor-pointer'
+            : 'timeframe-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FAF7F2] text-[#5C6E66] hover:bg-[#EBF1EE] transition cursor-pointer';
+        });
+        renderInsights();
+      });
     });
 
-    els.btnCancelDistill.addEventListener('click', () => {
-      els.distillReviewCard.classList.add('hidden');
-    });
-
-    els.btnConfirmDistillPlant.addEventListener('click', async () => {
-      const title = els.distillTitle.value.trim();
-      const reflection = els.distillReflection.value.trim();
-      const theme = els.distillTheme.value;
-      if (!reflection) {
-        showToast('Please add a brief reflection before planting.', '⚠️');
-        return;
-      }
-      await plantEntry({ title, reflection, theme, mode: 'guided' });
-      resetAiChat();
-    });
+    els.journalSearch.addEventListener('input', renderJournalList);
 
     /* =========================================================================
-     * 10. LEAF READER MODAL & INLINE DELETE CONFIRMATION
+     * 9. LEAF DETAIL MODAL & INLINE 2-STEP DELETE
      * ========================================================================= */
     function openLeafModal(entry) {
       activeModalEntryId = entry.id;
-      const theme = ASSET_CONFIG.themes[entry.theme] || ASSET_CONFIG.themes.joy;
+      const meta = THEME_META[entry.theme] || THEME_META.joy;
 
-      els.modalThemeBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${theme.badgeBg} ${theme.badgeText}`;
-      els.modalThemeBadge.textContent = entry.isSample ? `${theme.label} · Starter Sample` : theme.label;
-
-      els.modalModeBadge.textContent = entry.mode === 'guided' ? 'AI-Guided' : 'Direct Write';
+      els.modalThemeBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badgeBg} ${meta.badgeText}`;
+      els.modalThemeBadge.textContent = entry.isSample ? `${meta.label} · Starter Sample` : meta.label;
       els.modalTitle.textContent = entry.title;
-      els.modalDate.textContent = formatDate(entry.createdAt);
+      els.modalDate.textContent = formatDate(entry.created_at);
       els.modalReflection.textContent = entry.reflection;
 
-      // Reset inline delete state; hide delete for sample leaves
+      els.modalTagsRow.innerHTML = '';
+      (entry.tags || []).forEach((tag) => {
+        const chip = document.createElement('span');
+        chip.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#EBF1EE] text-[#2D4A3E]';
+        chip.textContent = `#${tag}`;
+        els.modalTagsRow.appendChild(chip);
+      });
+
       els.modalDeleteWrap.classList.toggle('invisible', Boolean(entry.isSample));
       els.btnDeleteLeaf.classList.remove('hidden');
       els.modalDeleteConfirm.classList.add('hidden');
@@ -1740,12 +1727,12 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
 
     els.btnConfirmDelete.addEventListener('click', async () => {
       if (!activeModalEntryId) return;
-      const idToRemove = activeModalEntryId;
+      const targetId = activeModalEntryId;
       try {
-        await StorageAdapter.deleteEntry(idToRemove);
-        realEntries = realEntries.filter((e) => String(e.id) !== String(idToRemove));
+        await StorageAdapter.deleteEntry(targetId);
+        realEntries = realEntries.filter((e) => String(e.id) !== String(targetId));
         closeLeafModal();
-        renderTree();
+        renderAllViews();
         showToast('Leaf removed from your tree.', '🍂');
       } catch (err) {
         console.error('Delete leaf error:', err);
@@ -1754,202 +1741,52 @@ Valid values for "theme": "warmth" (people/kindness), "joy" (everyday moments/na
     });
 
     /* =========================================================================
-     * 11. ACCOUNT SIGN-IN, DOMAIN HELPER MODAL & JSON EXPORT / IMPORT
-     * ========================================================================= */
-    function updateAuthUI(user) {
-      if (user) {
-        els.storageDot.className = 'w-2 h-2 rounded-full bg-[#2D7A56]';
-        els.storageLabel.textContent = user.isAnonymous ? 'Cloud Synced (Guest)' : 'Cloud Synced';
-        els.btnAuthLabel.textContent = user.displayName ? `Sign out (${user.displayName.split(' ')[0]})` : 'Sign out';
-      } else {
-        els.storageDot.className = 'w-2 h-2 rounded-full bg-[#5B8C6A]';
-        els.storageLabel.textContent = 'Saved locally';
-        els.btnAuthLabel.textContent = 'Sign in with Google';
-      }
-    }
-
-    function openSetupModal({ title, subtitle, bodyHtml, domainToCopy = '', showGuestFallback = false }) {
-      els.setupModalTitle.textContent = title;
-      els.setupModalSubtitle.textContent = subtitle;
-      els.setupModalBody.innerHTML = bodyHtml;
-
-      if (domainToCopy) {
-        els.setupDomainText.textContent = domainToCopy;
-        els.setupCopyDomainRow.classList.remove('hidden');
-        els.setupCopyDomainRow.classList.add('flex');
-      } else {
-        els.setupCopyDomainRow.classList.add('hidden');
-        els.setupCopyDomainRow.classList.remove('flex');
-      }
-
-      els.btnFallbackGuestSync.classList.toggle('hidden', !showGuestFallback);
-      els.setupModal.classList.remove('hidden');
-      els.setupModal.classList.add('flex');
-    }
-
-    function closeSetupModal() {
-      els.setupModal.classList.add('hidden');
-      els.setupModal.classList.remove('flex');
-    }
-
-    els.btnCloseSetupModal.addEventListener('click', closeSetupModal);
-    els.btnOkSetupModal.addEventListener('click', closeSetupModal);
-    els.setupModal.addEventListener('click', (e) => {
-      if (e.target === els.setupModal) closeSetupModal();
-    });
-
-    els.btnCopyDomain.addEventListener('click', () => {
-      copyTextFallback(els.setupDomainText.textContent);
-    });
-
-    els.btnFallbackGuestSync.addEventListener('click', async () => {
-      if (!firebaseReady || !auth) return;
-      try {
-        await signInAnonymously(auth);
-        closeSetupModal();
-        showToast('Instant Guest Cloud Sync enabled!', '☁️');
-      } catch (err) {
-        console.error('Anonymous sign-in error:', err);
-        showToast('Enable Anonymous sign-in in Firebase Console to use Guest Sync.', '⚠️');
-      }
-    });
-
-    els.btnAuth.addEventListener('click', async () => {
-      if (!firebaseReady) {
-        openSetupModal({
-          title: 'Connect Firebase for Cloud Accounts',
-          subtitle: 'Right now your leaves are saved safely in this browser.',
-          bodyHtml: `
-            <p>To enable <strong>Sign in with Google</strong> so visitors never lose their diary across devices:</p>
-            <ol class="list-decimal pl-4 space-y-1">
-              <li>Create a free Firebase project (Spark plan, works in Hong Kong).</li>
-              <li>Enable <strong>Authentication → Google</strong> and create a <strong>Firestore Database</strong>.</li>
-              <li>Paste your <code>firebaseConfig</code> into <code>USER_FIREBASE_CONFIG</code> near the top of the script in this file.</li>
-            </ol>
-          `
-        });
-        return;
-      }
-
-      if (currentUser) {
-        await signOut(auth);
-        showToast('Signed out. Switched back to local browser storage.', '👋');
-        return;
-      }
-
-      // In sandboxed preview environments, use token or anonymous cloud sync to avoid blocked OAuth popups
-      if (usingSandboxFirebase) {
-        try {
-          if (typeof window.__initial_auth_token === 'string' && window.__initial_auth_token.trim()) {
-            await signInWithCustomToken(auth, window.__initial_auth_token.trim());
-          } else {
-            await signInAnonymously(auth);
-          }
-          showToast('Cloud Sync activated for this preview session!', '☁️');
-        } catch (err) {
-          console.error('Sandbox auth error:', err);
-          showToast('Could not activate preview cloud sync.', '⚠️');
-        }
-        return;
-      }
-
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-        showToast('Signed in! Your Gratitude Tree is now cloud synced.', '☁️');
-      } catch (err) {
-        console.error('Google Sign-In error:', err);
-        if (err?.code === 'auth/unauthorized-domain') {
-          const isFile = window.location.protocol === 'file:';
-          const host = window.location.hostname || 'localhost';
-          openSetupModal({
-            title: 'Authorize This Domain in Firebase',
-            subtitle: 'Firebase blocked the sign-in popup because this address is not whitelisted yet.',
-            bodyHtml: isFile
-              ? '<p>You opened this file directly via <code>file://</code>. Google Sign-In requires serving the page over <code>http://localhost</code> or a hosted domain (like Cloudflare Pages).</p>'
-              : '<p>Go to <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>, click <strong>Add domain</strong>, and paste the hostname below:</p>',
-            domainToCopy: isFile ? '' : host,
-            showGuestFallback: !isFile
-          });
-        } else if (err?.code !== 'auth/popup-closed-by-user') {
-          showToast('Sign-in did not complete. Please try again.', '⚠️');
-        }
-      }
-    });
-
-    // Export JSON Backup
-    els.btnExportJson.addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        entries: realEntries
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `gratitude-tree-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Backup file downloaded!', '💾');
-    });
-
-    // Import JSON Backup
-    els.inputImportJson.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        const imported = Array.isArray(parsed) ? parsed : parsed?.entries;
-        if (!Array.isArray(imported)) {
-          throw new Error('Invalid backup format');
-        }
-        const existingIds = new Set(realEntries.map((item) => String(item.id)));
-        let added = 0;
-
-        for (const item of imported) {
-          if (!item?.reflection || item.isSample) continue;
-          const clean = {
-            id: item.id || `leaf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            title: String(item.title || 'Imported Gratitude').slice(0, 80),
-            reflection: String(item.reflection),
-            theme: ASSET_CONFIG.themes[item.theme] ? item.theme : 'joy',
-            mode: item.mode === 'guided' ? 'guided' : 'direct',
-            createdAt: Number(item.createdAt) || Date.now()
-          };
-          if (!existingIds.has(String(clean.id))) {
-            await StorageAdapter.saveEntry(clean);
-            realEntries.push(clean);
-            existingIds.add(String(clean.id));
-            added++;
-          }
-        }
-        realEntries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderTree();
-        showToast(added > 0 ? `Imported ${added} gratitude ${added === 1 ? 'leaf' : 'leaves'}!` : 'All leaves in that backup are already on your tree.', '🌿');
-      } catch (err) {
-        console.error('Import JSON error:', err);
-        showToast('Could not read that JSON backup file.', '⚠️');
-      } finally {
-        e.target.value = '';
-      }
-    });
-
-    /* =========================================================================
-     * 12. BOOTSTRAP ON LOAD
+     * 10. BOOTSTRAP ON LOAD
      * ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
       renderTreeArtwork();
-      initFirebase();
-      updateAuthUI(null);
-      updateAiModeUI();
-      if (!firebaseReady) {
-        realEntries = await StorageAdapter.loadEntries();
-        renderTree();
+      renderTopicChips();
+
+      if (!supabase) {
+        showLoginPage();
+        return;
       }
-      resetAiChat();
+
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        currentUser = sessionData?.session?.user || null;
+
+        if (currentUser) {
+          isGuestMode = false;
+          await migrateGuestEntriesOnSignIn();
+          realEntries = await StorageAdapter.loadEntries();
+          showAppShell();
+          renderAllViews();
+        } else {
+          showLoginPage();
+        }
+
+        supabase.auth.onAuthStateChange(async (event, session) => {
+          const nextUser = session?.user || null;
+          if (nextUser) {
+            currentUser = nextUser;
+            isGuestMode = false;
+            if (event === 'SIGNED_IN') {
+              await migrateGuestEntriesOnSignIn();
+            }
+            realEntries = await StorageAdapter.loadEntries();
+            showAppShell();
+            renderAllViews();
+          } else if (!isGuestMode) {
+            currentUser = null;
+            realEntries = [];
+            showLoginPage();
+          }
+        });
+      } catch (err) {
+        console.error('Session bootstrap error:', err);
+        showLoginPage();
+      }
     });
   </script>
 </body>
